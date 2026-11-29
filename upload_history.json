@@ -849,5 +849,24 @@
     "video_id": "_DYDpz5CJgQ",
     "privacy": "public",
     "uploaded_at": "2026-11-28T15:18:52+00:00"
+  },
+  {
+    "number": 55,
+    "key": "aic:70133",
+    "source": "aic",
+    "id": "70133",
+    "date": "2026-11-29",
+    "title": "[55] Fashion detectives: guess the century of this painting 👒",
+    "answer": "1700s",
+    "artist": "John Russell",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "fashion_detective",
+    "ending": "loop_short",
+    "format": "fashion",
+    "teaser": null,
+    "video_id": "cMABnlD6MmM",
+    "privacy": "public",
+    "uploaded_at": "2026-11-29T03:19:13+00:00"
   }
 ]

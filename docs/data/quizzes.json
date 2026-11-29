@@ -1240,5 +1240,28 @@
    "1717"
   ],
   "answer": 1
+ },
+ {
+  "number": 55,
+  "slug": "55-portrait-of-a-man-in-a-tricorn-hat",
+  "video_id": "cMABnlD6MmM",
+  "uploaded_at": "2026-11-29T03:19:13+00:00",
+  "title": "Portrait of a Man in a Tricorn Hat",
+  "artist": "John Russell",
+  "artist_bio": "English, 1745–1806",
+  "artist_unknown": false,
+  "date": "1767",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/70133",
+  "image": "https://www.artic.edu/iiif/2/c06a60ae-f4a5-451c-b6e9-7054fe824813/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "70133",
+  "choices": [
+   "1500s",
+   "1600s",
+   "1700s"
+  ],
+  "answer": 2
  }
 ]
