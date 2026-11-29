@@ -9,6 +9,8 @@ ALL = ("Guess the Year: Famous Paintings Art Quiz",
 FASHION = ("Fashion Clues: Date the Painting by the Clothes",
            "Ruffs, wigs, tricorn hats and bustles: guess the century of a painting from the clothes alone.")
 
+PAIR = ("Which Came First? Painting Pairs Art Quiz",
+        "Two famous paintings side by side: guess which one was painted first.")
 UKIYOE = ("Ukiyo-e Quiz: Guess the Year of Japanese Woodblock Prints",
           "Hokusai, Hiroshige, Utamaro and more: guess when each Japanese woodblock print was made.")
 
@@ -16,4 +18,4 @@ UKIYOE = ("Ukiyo-e Quiz: Guess the Year of Japanese Woodblock Prints",
 def for_record(rec):
     if "keys" in rec:                       # longform_history.json(通常動画)
         return [LONG]
-    return [{"fashion": FASHION, "ukiyoe": UKIYOE}.get(rec.get("format"), ALL)]
+    return [{"fashion": FASHION, "ukiyoe": UKIYOE, "pair": PAIR}.get(rec.get("format"), ALL)]

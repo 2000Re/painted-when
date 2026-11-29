@@ -345,6 +345,17 @@ def is_nude(art):
     return bool(NUDE_TITLE.search(art.get("title") or ""))
 
 
+def used_keys(used_path, history):
+    """これまでに使った作品(used.json・投稿記録・「どっちが先？」の2枚目・通常動画)。"""
+    used = load_used(used_path) + [{"source": h["source"], "id": h["id"]} for h in history]
+    used += [{"source": h["key2"].split(":")[0], "id": h["key2"].split(":", 1)[1]} for h in history if h.get("key2")]
+    lp = HERE / "longform_history.json"          # 通常動画(longform.py)で使った作品も選ばない
+    if lp.exists():
+        used += [{"source": k.split(":")[0], "id": k.split(":", 1)[1]}
+                 for h in json.loads(lp.read_text() or "[]") for k in h.get("keys", [])]
+    return used
+
+
 def choose_artwork(src, rng, used, today, accept=None):
     """今日の作品を選ぶ。同じ日に同じ source で選んだ作品があれば、それをもう一度使う。
     accept(art) が False を返す作品は選ばない(クイズに使える年がない作品など)。"""
@@ -1148,6 +1159,7 @@ def main():
                          "付けなくても、--history があれば番号が fashion.FASHION_EVERY の倍数の回は自動でこの回になる")
     ap.add_argument("--ukiyoe", action="store_true",
                     help="浮世絵の回(ukiyoe.py。試作用)。付けなくても、--history があれば ukiyoe.is_due の回は自動でこの回になる")
+    ap.add_argument("--pair", action="store_true", help="「どっちが先に描かれた？」の回(pair.py。試作用)")
     ap.add_argument("--opening", choices=["auto", "header", "plain"], default="auto",
                     help="冒頭の見せ方。header: 上の帯に問いと3つの年を最初から出す / plain: 今まで通り。"
                          "auto: --history があれば番号を4で割った余りが1・2の回は header")
@@ -1219,6 +1231,13 @@ def main():
         args.source = "aic"
         args.hook = False
 
+    # 「どっちが先に描かれた？」の回(pair.py)。作れなければ、ふつうの回にする
+    import pair as PR
+    if (style == "quiz" and not args.demo and not args.id and not teaser and not fashion_item and not ukiyoe_due
+            and (args.pair or (args.history and PR.is_due(len(history) + 1)))):
+        if PR.make(args, history, out, today, rng, tts, used_keys(used_path, history)):
+            return
+
     if args.demo:
         art, img = demo_artwork(rng, args.demo_index)
     else:
@@ -1271,13 +1290,7 @@ def main():
             if accept and not accept(art):
                 sys.exit(f"{args.id} は制作年の幅が広い(または不明な)ので、クイズに使えません。--style classic なら使えます")
         else:
-            used = load_used(used_path) + [{"source": h["source"], "id": h["id"]}
-                                           for h in history]
-            # 通常動画(longform.py)で使った作品も選ばない
-            lp = HERE / "longform_history.json"
-            if lp.exists():
-                used += [{"source": k.split(":")[0], "id": k.split(":", 1)[1]}
-                         for h in json.loads(lp.read_text() or "[]") for k in h.get("keys", [])]
+            used = used_keys(used_path, history)
             if args.any_artist:
                 art = choose_artwork(src, rng, used, today, accept)
             else:

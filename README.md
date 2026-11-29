@@ -432,3 +432,5 @@ GitHub の定期実行は数時間遅れることがあるので、通常動画�
 裸体の作品は出さない(2026-11-28〜。art_shorts.is_nude)。美術館の主題のタグ(Met の tags、シカゴ美術館の term_titles・subject_titles)に nude などがある作品と、題名に Nude・Bathers・Venus などがある作品を、Shorts・浮世絵の回・通常動画の作品選びで除く。
 
 予告編の Short は 2026-11-28 にやめた(art_shorts.TEASER_ENABLED = False)。
+
+「どっちが先に描かれた？」の回(2026-11-29〜。pair.py): 7本に1本(番号を7で割った余りが4の回。予告編・服装・浮世絵の回が先)。有名な画家の絵を2枚(別の画家・制作年の差 25〜250年)上下に並べ、先に描かれた方を当てる。投稿記録の format が pair、2枚目は key2。再生リスト「Which Came First? Painting Pairs Art Quiz」に入る。
