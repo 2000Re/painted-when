@@ -144,6 +144,39 @@ TITLES.update({
     },
 })
 
+# 「どっちが先に描かれた？」の回(pair.TITLES)
+TITLES.update({
+    "pair_first": {
+        "ja": "先に描かれたのはどっち？🎨 名画クイズ",
+        "es": "¿Cuál se pintó primero? 🎨 Quiz de arte",
+        "fr": "Lequel a été peint en premier ? 🎨 Quiz d'art",
+        "de": "Welches wurde zuerst gemalt? 🎨 Kunst-Quiz",
+        "pt": "Qual foi pintado primeiro? 🎨 Quiz de arte",
+    },
+    "pair_older": {
+        "ja": "古いのはどっちの絵？答えが出る前に当てよう 🎨",
+        "es": "¿Qué cuadro es más antiguo? Adivina antes de la respuesta 🎨",
+        "fr": "Quel tableau est le plus ancien ? Devine avant la réponse 🎨",
+        "de": "Welches Bild ist älter? Rate vor der Auflösung 🎨",
+        "pt": "Qual quadro é mais antigo? Adivinhe antes da resposta 🎨",
+    },
+    "pair_timeline": {
+        "ja": "上と下、先に描かれたのはどっち？🎨",
+        "es": "Arriba o abajo: ¿cuál fue primero? 🎨",
+        "fr": "En haut ou en bas : lequel est le premier ? 🎨",
+        "de": "Oben oder unten: Welches war zuerst? 🎨",
+        "pt": "Em cima ou embaixo: qual veio primeiro? 🎨",
+    },
+})
+
+PAIR_LEAD = {
+    "ja": "名画を2枚並べて、先に描かれた方を当てるクイズです。答えが出る前に予想してみてね！🎨",
+    "es": "Dos cuadros famosos: ¿cuál se pintó primero? ¡Adivina antes de la respuesta! 🎨",
+    "fr": "Deux tableaux célèbres : lequel a été peint en premier ? Devine avant la réponse ! 🎨",
+    "de": "Zwei berühmte Gemälde: Welches wurde zuerst gemalt? Rate vor der Auflösung! 🎨",
+    "pt": "Dois quadros famosos: qual foi pintado primeiro? Adivinhe antes da resposta! 🎨",
+}
+
 UKIYOE_LEAD = {
     "ja": "浮世絵(木版画)が作られた年を当てるクイズです。答えが出る前に予想してみてね！🎨",
     "es": "Un quiz para adivinar el año de estampas japonesas (ukiyo-e). ¡Adivina antes de la respuesta! 🎨",
@@ -173,7 +206,7 @@ def _yt(s):
     return s.replace("<", "‹").replace(">", "›")
 
 
-def build(style, number, vals, description_en, fashion=False, ukiyoe=False):
+def build(style, number, vals, description_en, fashion=False, ukiyoe=False, pair=False):
     """{言語: {"title", "description"}}。vals は art_shorts.title_vals() の値。埋められない言語・型は入れない。"""
     if style not in TITLES:
         return {}
@@ -190,5 +223,5 @@ def build(style, number, vals, description_en, fashion=False, ukiyoe=False):
         title = f"[{number}] {t}"
         if len(title) > 100:
             continue
-        out[lang] = {"title": _yt(title), "description": _yt((UKIYOE_LEAD if ukiyoe else FASHION_LEAD if fashion else LEAD)[lang] + "\n\n" + description_en)[:4900]}
+        out[lang] = {"title": _yt(title), "description": _yt((PAIR_LEAD if pair else UKIYOE_LEAD if ukiyoe else FASHION_LEAD if fashion else LEAD)[lang] + "\n\n" + description_en)[:4900]}
     return out

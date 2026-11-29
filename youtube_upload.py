@@ -181,6 +181,7 @@ def main():
         "title_style": meta.get("title_style"),
         "ending": meta.get("ending"),
         "format": meta.get("format"),
+        "key2": meta.get("key2"),          # 「どっちが先に描かれた？」の回(pair.py)の2枚目
         "teaser": meta.get("teaser"),
         "video_id": video_id,
         "privacy": actual_privacy,
