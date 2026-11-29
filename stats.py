@@ -10,6 +10,7 @@
 - stats.md には、upload_history.json の項目(版・カテゴリ・形式・美術館など)と投稿の時間帯ごとに、
   3日目の再生数の平均と中央値をまとめる(参考に、最新の再生数の平均も並べる)
 
+- GCP_PROJECT_ID と GCP_SA_KEY があれば、YouTube Data API の利用枠の実際の使用量も記録する(quota_usage.py)
 - YouTube Analytics API(スコープ yt-analytics.readonly)も使えれば、動画ごとの平均視聴割合・登録者の増加と、
   チャンネルの日別の流入元(ショート フィードからの再生の割合)も記録する。Analytics の数字は2〜3日遅れて出る。
   トークンにこのスコープがない(get_youtube_refresh_token.py で取り直す前の)ときは、その部分だけ飛ばす
@@ -305,6 +306,8 @@ def report(stats, history, now):
     if stats.get("_analytics_note"):
         lines.extend([f"(Analytics: {stats['_analytics_note']})", ""])
 
+    import quota_usage
+    lines.extend(quota_usage.report_lines(stats.get("_quota")))
     lines.extend(["## 動画ごと(新しい順)", "",
                   "| # | 答え | 投稿(JST) | 1日目 | 3日目 | 7日目 | 最新 | 高評価 | コメント | 平均視聴割合 | 登録者+ |",
                   "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
@@ -354,6 +357,12 @@ def main():
                 stats["_countries"] = fetch_countries(token, history, stats, now)
             except Exception as e:  # noqa: BLE001
                 note = (note + " / " if note else "") + f"国の内訳を取れなかった ({e})"
+        import quota_usage                      # API の利用枠の実際の使用量(設定があるときだけ。失敗しても他は残す)
+        if quota_usage.available():
+            try:
+                stats["_quota"] = quota_usage.fetch(now)
+            except Exception as e:  # noqa: BLE001
+                note = (note + " / " if note else "") + f"利用枠の使用量を取れなかった ({e})"
         stats["_analytics_note"] = note
         print(f"Analytics: 動画 {len(per_video)} 本、流入元 {len(traffic)} 日分" + (f"({note})" if note else ""))
         STATS.write_text(json.dumps(stats, ensure_ascii=False, indent=1, sort_keys=True) + "\n")

@@ -5,7 +5,7 @@ name: daily-check
 # 投稿そのものではないので、数時間遅れてもかまわない GitHub の schedule で動かす(時刻は UTC)
 on:
   schedule:
-    - cron: "7 18 * * *"
+    - cron: "19 18 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -65,11 +65,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Install libraries for the quota usage (quota_usage.py)
+        if: ${{ vars.GCP_PROJECT_ID != '' }}
+        run: pip install --quiet google-auth requests
       - name: Fetch view counts
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: python stats.py
       - name: Commit
         run: |
