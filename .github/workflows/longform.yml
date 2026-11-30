@@ -1,12 +1,12 @@
 name: longform
 
 # 通常動画(横長)「Art History Timeline Challenge」を週1本作って投稿する(longform.py)。
-# GitHub 自身の定期実行(schedule)で、前日の日曜 4:29 UTC(13:29 JST)ごろに作って非公開で上げ、月曜 1:29 JST に
-# YouTube が公開する(予約投稿。定期実行は9時間以上遅れることもあるので、丸1日近く早めに作る。間に合わなければすぐ公開)。
+# GitHub 自身の定期実行(schedule)で、前々日の土曜 4:29 UTC(13:29 JST)ごろに作って非公開で上げ、月曜 1:29 JST に
+# YouTube が公開する(予約投稿。定期実行は9時間以上遅れることもあるので、公開の36時間前に作る。間に合わなければすぐ公開)。
 # 定期実行は、リポジトリ変数 LONGFORM_AUTO が true のときだけ動く(最初は手動で試してから true にする)
 on:
   schedule:
-    - cron: "29 4 * * 0"
+    - cron: "29 4 * * 6"
   workflow_dispatch:
     inputs:
       dry_run:
