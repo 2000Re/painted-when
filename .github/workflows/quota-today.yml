@@ -1,0 +1,26 @@
+name: quota-today
+
+# 今日(太平洋時間)のここまでの YouTube Data API の利用枠の使用量と残りを表示する(quota_usage.py --today)。
+# 投稿(post.yml・longform.yml)のあとにも自動で表示される。これは手動で見たいとき用
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Show quota usage today
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          pip install --quiet google-auth requests
+          python quota_usage.py --today

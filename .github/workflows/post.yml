@@ -101,6 +101,16 @@ jobs:
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
           PRIVACY: ${{ inputs.privacy || 'public' }}
         run: python youtube_upload.py --dir out --privacy "$PRIVACY"
+      - name: Show quota usage today
+        # その日(太平洋時間)のここまでの利用枠の使用量と残り(quota_usage.py)。失敗しても投稿は止めない
+        if: ${{ always() && vars.GCP_PROJECT_ID != '' }}
+        continue-on-error: true
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          pip install --quiet google-auth requests
+          python quota_usage.py --today
       - name: Commit upload history
         run: |
           git config user.name "github-actions[bot]"
