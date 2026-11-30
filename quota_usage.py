@@ -126,7 +126,10 @@ def today(now=None):
         name = lab.get("limit_name", "")
         kind = "minute" if "PerMinute" in name else "day" if "PerDay" in name else None
         if kind and ts.get("points"):
-            limits[(metric, kind)] = _num(ts["points"][0])          # points は新しい順
+            # 「1人あたり」(PerUser)の上限もあるので、プロジェクト全体(PerProject)の上限を優先する
+            rank = 2 if "PerProject" in name else 0 if "PerUser" in name else 1
+            if rank >= limits.get((metric, kind), (-1, 0))[0]:
+                limits[(metric, kind)] = (rank, _num(ts["points"][0]))   # points は新しい順
     by = {"aggregation.perSeriesAligner": "ALIGN_SUM", "aggregation.crossSeriesReducer": "REDUCE_SUM",
           "aggregation.groupByFields": "metric.labels.quota_metric"}
     usage = 'metric.type="serviceruntime.googleapis.com/quota/rate/net_usage"'
@@ -142,7 +145,7 @@ def today(now=None):
     rows = []
     for label, metric, kind, default in TODAY_ROWS:
         used = (day if kind == "day" else minute).get(metric, 0)
-        rows.append((label, round(used), round(limits.get((metric, kind), default))))
+        rows.append((label, round(used), round(limits.get((metric, kind), (0, default))[1])))
     return rows
 
 
