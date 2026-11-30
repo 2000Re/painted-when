@@ -1309,5 +1309,28 @@
    "1798"
   ],
   "answer": 0
+ },
+ {
+  "number": 58,
+  "slug": "58-marie-emilie-coignet-de-courson-17161806-with-a-dog",
+  "video_id": "17IF3jinONM",
+  "uploaded_at": "2026-11-30T16:01:20+00:00",
+  "title": "Marie Emilie Coignet de Courson (1716–1806) with a Dog",
+  "artist": "Jean-Honoré Fragonard",
+  "artist_bio": "French, Grasse 1732–1806 Paris",
+  "artist_unknown": false,
+  "date": "ca. 1769",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/436323",
+  "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-1019-01.jpg",
+  "source": "met",
+  "id": "436323",
+  "choices": [
+   "1632",
+   "1764",
+   "1678"
+  ],
+  "answer": 1
  }
 ]

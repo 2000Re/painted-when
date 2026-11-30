@@ -908,5 +908,25 @@
     "video_id": "qZgc1Nb_Mi8",
     "privacy": "public",
     "uploaded_at": "2026-11-30T03:19:20+00:00"
+  },
+  {
+    "number": 58,
+    "key": "met:436323",
+    "source": "met",
+    "id": "436323",
+    "date": "2026-12-01",
+    "title": "[58] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1764",
+    "artist": "Jean-Honoré Fragonard",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "key2": null,
+    "teaser": null,
+    "video_id": "17IF3jinONM",
+    "privacy": "public",
+    "uploaded_at": "2026-11-30T16:01:20+00:00"
   }
 ]
