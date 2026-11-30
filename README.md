@@ -6,10 +6,7 @@ YouTube チャンネル [@painted-when](https://www.youtube.com/@painted-when) �
 ## 自動投稿(GitHub Actions)
 
 `.github/workflows/post.yml` が1日2本、@painted-when に投稿する。
-cron-job.org から `workflow_dispatch`(`scheduled=true`)で、毎日 10:17・13:17 JST に起動する(2026-11-22 に 22:17 から 13:17 に変更。それ以前は 2026-11-17 に 07:17 から 22:17 に変更。投稿から3日目の再生数の平均が 7時台 240・10時台 492・22時台 530 だったため)
-(米国東部の夕方・夜)。GitHub の API が一時的にエラー(502 など)を返すと起動されないので、30分後の 07:47・10:47 にも
-起動して取りこぼしを補う(cron 式は `17,47 7,10 * * *`、タイムゾーン Asia/Tokyo)。前の投稿から1.5時間たっていなければ
-何もしないので、二重投稿にはならない。
+cron-job.org から `workflow_dispatch`(`scheduled=true`)で起動する。時刻は毎日 **0:17・12:17**(日本時間)と、取りこぼし用に30分後(cron 式 `17,47 0,12 * * *`、タイムゾーン Asia/Tokyo)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。先の回が成功していれば、予備の回は posted_today.py が止める。GitHub の API が一時的にエラー(502 など)を返すと起動されないので、30分後の予備で取りこぼしを補う。前の投稿から1.5時間たっていなければ何もしないので、二重投稿にはならない。
 2026-11-10〜11 は1日4本にしていたが、11/12 の投稿から再生がほぼ0になった(配信が絞られた可能性)ため、2本に戻した。GitHub 自身の定期実行(schedule)は、数時間遅れるのが常で時刻が読めない
 (2026-11-06 は 09:17 の予定が 15:52 に動いた)ので使わない。
 
@@ -92,7 +89,7 @@ cron-job.org から `workflow_dispatch`(`scheduled=true`)で、毎日 10:17・13
       | 項目 | 値 |
       |---|---|
       | URL | `https://api.github.com/repos/2000Re/painted-when/actions/workflows/post.yml/dispatches` |
-      | 実行スケジュール | 毎日 10:17・10:47・13:17・13:47(`17,47 10,13 * * *`)、タイムゾーン Asia/Tokyo(2026-11-22 に 22時台から 13時台に変更) |
+      | 実行スケジュール | 毎日 0:17・0:47・12:17・12:47(`17,47 0,12 * * *`)、タイムゾーン Asia/Tokyo(下の「投稿時刻」の表) |
       | Request method | `POST` |
       | Headers | `Accept: application/vnd.github+json`<br>`Authorization: Bearer <トークン>`<br>`X-GitHub-Api-Version: 2022-11-28`<br>`Content-Type: application/json` |
       | Request body | `{"ref":"main","inputs":{"scheduled":"true"}}` |
@@ -363,7 +360,7 @@ Shorts は最後まで見られると頭からくり返される。くり返し�
 
 ## 通常動画「Art History Timeline Challenge」(2026-11-23〜、`longform.py`)
 
-横長(1920x1080)、10問・約3分、週1本(毎週水曜 10:13 UTC ごろ。`LONGFORM_AUTO` が `true` のときだけ)。
+横長(1920x1080)、10問・約3分、週1本(前日の火曜 10:13 JST ごろに作り、水曜 8:13 JST に予約公開。`LONGFORM_AUTO` が `true` のときだけ)。
 右に額縁に入った作品、左の帯に問題・3択(年)・5秒のカウントダウン。作品の一部から引いて全体を見せ、答えのあとに
 題名・作者・年と技法・出来事との比較(`timeline_facts.py`)。最後に10点を制作年の順に年表に並べる。
 
@@ -401,10 +398,8 @@ Wait, That Big? と同じ仕組み。
 
 ## 通常動画の予約投稿(2026-11-24〜、`longform.scheduled_publish`)
 
-2026-11-26 から、作るのを前日の火曜 10:13 UTC(19:13 JST)ごろに早めた(11/25 の Painted When? #2 は、定期実行が8時間半遅れて予約の20分前にやっと上がったため)。公開は今までどおり当日 19:13 JST。
-
-GitHub の定期実行は数時間遅れることがあるので、通常動画は水曜 1:13 UTC(10:13 JST)ごろに作って非公開で上げ、
-水曜 19:13 JST に YouTube が公開する(YouTube Data API の `publishAt`)。
+通常動画は、前日の火曜 1:13 UTC(10:13 JST)ごろに GitHub の定期実行で作って非公開で上げ、水曜 8:13 JST(アメリカ東部の前日の夜 18:13)に YouTube が公開する(YouTube Data API の `publishAt`)。
+GitHub の定期実行は数時間遅れることがあるので、丸1日近く早めに作っている(経緯: 2026-11-24 に予約投稿を始め、11-26 に作るのを前日に早め、11-28 に公開を 19:13 から朝 8:13 に変更)。
 
 - 定期実行が遅れて、公開の時刻の10分前を過ぎていたら、すぐ公開する。日付をまたいで遅れたときも、来週にはせずすぐ公開する
 - 投稿記録(`longform_history.json`)の `publish_at` に公開の時刻が入る。Shorts の説明欄のリンクと予告編の Short は、
@@ -421,7 +416,6 @@ GitHub の定期実行は数時間遅れることがあるので、通常動画�
 - ふつうの回の偶数番は人物画(顔のある絵)を、奇数番は顔のない絵を優先して選ぶ(`choose_famous(want_face=...)`)
 - 投稿記録の `variant` は、人物画なら `portrait`、顔のない絵なら `base`。`stats.md` の variant の表で比べる
 
-通常動画の公開は、2026-11-28 から水曜 8:13 JST(アメリカ東部の前日の夜 18:13)。作るのは前日の火曜 1:13 UTC(10:13 JST)ごろ。
 
 浮世絵の回(2026-11-28〜): 6本に1本(番号が6の倍数の回。服装の回と重なったら次の回)、シカゴ美術館のパブリックドメインの浮世絵(北斎・広重・歌麿など)から作られた年を当てる。ukiyoe.py。再生リスト「Ukiyo-e Quiz: Guess the Year of Japanese Woodblock Prints」に入る。
 
