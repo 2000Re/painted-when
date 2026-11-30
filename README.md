@@ -6,7 +6,7 @@ YouTube チャンネル [@painted-when](https://www.youtube.com/@painted-when) �
 ## 自動投稿(GitHub Actions)
 
 `.github/workflows/post.yml` が1日2本、@painted-when に投稿する。
-cron-job.org から `workflow_dispatch`(`scheduled=true`)で起動する。時刻は毎日 **0:59・12:59**(日本時間)と、取りこぼし用に30分後(cron 式 `59 0,12 * * *`(予備 `29 1,13 * * *`)、タイムゾーン Asia/Tokyo)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。先の回が成功していれば、予備の回は posted_today.py が止める。GitHub の API が一時的にエラー(502 など)を返すと起動されないので、30分後の予備で取りこぼしを補う。前の投稿から1.5時間たっていなければ何もしないので、二重投稿にはならない。
+cron-job.org から `workflow_dispatch`(`scheduled=true`)で起動する。時刻は毎日 **0:59・12:59**(日本時間)(cron 式 `59 0,12 * * *`、タイムゾーン Asia/Tokyo。予備の起動はなし)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。GitHub の API が一時的にエラー(502 など)を返すとその回は起動されない(予備の起動はないので、その回は抜ける。daily-check の見張りは最後の投稿から30時間で知らせるので、1回だけ抜けても気づかない。2回続けて抜けると Issue が立つ)。前の投稿から1.5時間たっていなければ何もしないので、二重投稿にはならない。
 2026-11-10〜11 は1日4本にしていたが、11/12 の投稿から再生がほぼ0になった(配信が絞られた可能性)ため、2本に戻した。GitHub 自身の定期実行(schedule)は、数時間遅れるのが常で時刻が読めない
 (2026-11-06 は 09:17 の予定が 15:52 に動いた)ので使わない。
 
@@ -89,7 +89,7 @@ cron-job.org から `workflow_dispatch`(`scheduled=true`)で起動する。時�
       | 項目 | 値 |
       |---|---|
       | URL | `https://api.github.com/repos/2000Re/painted-when/actions/workflows/post.yml/dispatches` |
-      | 実行スケジュール | 毎日 0:59・1:29・12:59・13:29(`59 0,12 * * *` と `29 1,13 * * *`)、タイムゾーン Asia/Tokyo(下の「投稿時刻」の表) |
+      | 実行スケジュール | 毎日 0:59・12:59(`59 0,12 * * *`)、タイムゾーン Asia/Tokyo(下の「投稿時刻」の表) |
       | Request method | `POST` |
       | Headers | `Accept: application/vnd.github+json`<br>`Authorization: Bearer <トークン>`<br>`X-GitHub-Api-Version: 2022-11-28`<br>`Content-Type: application/json` |
       | Request body | `{"ref":"main","inputs":{"scheduled":"true"}}` |
@@ -373,18 +373,18 @@ Shorts は最後まで見られると頭からくり返される。くり返し�
 
 ## 投稿時刻(2026-11-30〜)
 
-4チャンネルで1日8本を2時間45分おきに割り振った(各チャンネルの2本は12時間離す。予備は30分後。タイムゾーン Asia/Tokyo):
+4チャンネルで1日8本を2時間45分おきに割り振った(各チャンネルの2本は12時間離す。タイムゾーン Asia/Tokyo。2026-11-30 から予備の起動はなし):
 
 | チャンネル | 投稿 | cron 式 |
 |---|---|---|
-| Painted When? | 0:59・12:59 | `59 0,12 * * *`(予備 `29 1,13 * * *`) |
-| Too Close to Tell | 3:44・15:44 | `44 3,15 * * *`(予備 `14 4,16 * * *`) |
-| Guess From Space | 6:29・18:29 | `29 6,18 * * *`(予備 `59 6,18 * * *`) |
-| Wait, That Big? | 9:14・21:14 | `14 9,21 * * *`(予備 `44 9,21 * * *`) |
+| Painted When? | 0:59・12:59 | `59 0,12 * * *` |
+| Too Close to Tell | 3:44・15:44 | `44 3,15 * * *` |
+| Guess From Space | 6:29・18:29 | `29 6,18 * * *` |
+| Wait, That Big? | 9:14・21:14 | `14 9,21 * * *` |
 
 (2026-11-30 に変更。それまでは Painted When? 0:17・12:17、Too Close to Tell 3:08・15:08、Guess From Space 6:04・18:04、Wait, That Big? 9:23・21:23 の3時間おき。2026-11-24 にはそこから1時間ずつ早めていた)
 
-上に書かれた以前の時刻は経緯として残している。先の回が成功していれば、予備の回は posted_today.py が止める。
+上に書かれた以前の時刻は経緯として残している。予備の起動はない(2026-11-30〜)。cron-job.org からの起動が失敗するとその回は抜ける(daily-check の見張りは最後の投稿から30時間で知らせるので、1回だけ抜けても気づかない)。
 
 ## 通常動画の予告編の Short(2026-11-24〜、`art_shorts.teaser_plan`)
 

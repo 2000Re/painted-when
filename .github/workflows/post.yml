@@ -1,7 +1,7 @@
 name: post
 
 on:
-  # 毎日 0:59・12:59 JST(と30分後の予備)に cron-job.org から workflow_dispatch(scheduled=true)で起動する(時刻は README)。
+  # 毎日 0:59・12:59 JSTに cron-job.org から workflow_dispatch(scheduled=true)で起動する(時刻は README)。
   # GitHub 自身の定期実行(schedule)は、数時間遅れるのが常で時刻が読めないので使わない
   workflow_dispatch:
     inputs:
