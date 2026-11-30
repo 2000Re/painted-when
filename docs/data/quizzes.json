@@ -1286,5 +1286,28 @@
    "1861"
   ],
   "answer": 2
+ },
+ {
+  "number": 57,
+  "slug": "57-the-little-pond-appledore",
+  "video_id": "qZgc1Nb_Mi8",
+  "uploaded_at": "2026-11-30T03:19:20+00:00",
+  "title": "The Little Pond, Appledore",
+  "artist": "Childe Hassam",
+  "artist_bio": "American, 1859–1935",
+  "artist_unknown": false,
+  "date": "1890",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/105462",
+  "image": "https://www.artic.edu/iiif/2/b4ee4891-5d7b-11ad-93df-2b64e34de991/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "105462",
+  "choices": [
+   "1890",
+   "1754",
+   "1798"
+  ],
+  "answer": 0
  }
 ]
