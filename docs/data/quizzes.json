@@ -1355,5 +1355,28 @@
    "1752"
   ],
   "answer": 0
+ },
+ {
+  "number": 60,
+  "slug": "60-portrait-of-a-lady-of-the-wentworth-family-probably-jane-che",
+  "video_id": "RptL9quCvNo",
+  "uploaded_at": "2026-12-01T16:03:25+00:00",
+  "title": "Portrait of a Lady of the Wentworth Family (Probably Jane Cheyne)",
+  "artist": "Hans Eworth",
+  "artist_bio": "Flemish, active England, 1545–73/74",
+  "artist_unknown": false,
+  "date": "1563",
+  "medium": "Oil on panel",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/93554",
+  "image": "https://www.artic.edu/iiif/2/30df0db9-ad8a-7671-87a9-4bdd1bee9563/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "93554",
+  "choices": [
+   "1400s",
+   "1500s",
+   "1600s"
+  ],
+  "answer": 1
  }
 ]

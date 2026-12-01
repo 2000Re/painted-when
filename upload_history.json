@@ -948,5 +948,25 @@
     "video_id": "eWYvSout8Y4",
     "privacy": "public",
     "uploaded_at": "2026-12-01T04:01:00+00:00"
+  },
+  {
+    "number": 60,
+    "key": "aic:93554",
+    "source": "aic",
+    "id": "93554",
+    "date": "2026-12-02",
+    "title": "[60] Can you date this painting from the clothes alone? 👗",
+    "answer": "1500s",
+    "artist": "Hans Eworth",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "fashion_clothes",
+    "ending": "loop_short",
+    "format": "fashion",
+    "key2": null,
+    "teaser": null,
+    "video_id": "RptL9quCvNo",
+    "privacy": "public",
+    "uploaded_at": "2026-12-01T16:03:25+00:00"
   }
 ]
