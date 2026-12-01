@@ -928,5 +928,25 @@
     "video_id": "17IF3jinONM",
     "privacy": "public",
     "uploaded_at": "2026-11-30T16:01:20+00:00"
+  },
+  {
+    "number": 59,
+    "key": "aic:81505",
+    "source": "aic",
+    "id": "81505",
+    "date": "2026-12-01",
+    "title": "[59] Guess when this Delacroix masterpiece was painted 🎨",
+    "answer": "1860",
+    "artist": "Eugène Delacroix",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "masterpiece",
+    "ending": "loop_short",
+    "format": "year",
+    "key2": null,
+    "teaser": null,
+    "video_id": "eWYvSout8Y4",
+    "privacy": "public",
+    "uploaded_at": "2026-12-01T04:01:00+00:00"
   }
 ]

@@ -1332,5 +1332,28 @@
    "1678"
   ],
   "answer": 1
+ },
+ {
+  "number": 59,
+  "slug": "59-lion-hunt",
+  "video_id": "eWYvSout8Y4",
+  "uploaded_at": "2026-12-01T04:01:00+00:00",
+  "title": "Lion Hunt",
+  "artist": "Eugène Delacroix",
+  "artist_bio": "French, 1798–1863",
+  "artist_unknown": false,
+  "date": "1860–61",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/81505",
+  "image": "https://www.artic.edu/iiif/2/1299b0e5-6a3d-8039-087b-35bf03caea1a/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "81505",
+  "choices": [
+   "1860",
+   "1909",
+   "1752"
+  ],
+  "answer": 0
  }
 ]
