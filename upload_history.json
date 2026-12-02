@@ -968,5 +968,25 @@
     "video_id": "RptL9quCvNo",
     "privacy": "public",
     "uploaded_at": "2026-12-01T16:03:25+00:00"
+  },
+  {
+    "number": 61,
+    "key": "aic:89613",
+    "source": "aic",
+    "id": "89613",
+    "date": "2026-12-02",
+    "title": "[61] When did Katsushika Hokusai make this woodblock print? 🎨",
+    "answer": "1822",
+    "artist": "Katsushika Hokusai",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "ukiyoe_artist",
+    "ending": "loop_short",
+    "format": "ukiyoe",
+    "key2": null,
+    "teaser": null,
+    "video_id": "l_bJyYTscfo",
+    "privacy": "public",
+    "uploaded_at": "2026-12-02T04:00:34+00:00"
   }
 ]

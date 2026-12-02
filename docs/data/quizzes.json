@@ -1378,5 +1378,28 @@
    "1600s"
   ],
   "answer": 1
+ },
+ {
+  "number": 61,
+  "slug": "61-young-woman-reading-the-pillow-book",
+  "video_id": "l_bJyYTscfo",
+  "uploaded_at": "2026-12-02T04:00:34+00:00",
+  "title": "Young woman reading \"The Pillow Book\"",
+  "artist": "Katsushika Hokusai",
+  "artist_bio": "Japanese, 1760-1849",
+  "artist_unknown": false,
+  "date": "1822",
+  "medium": "Color woodblock print; shikishiban, surimono",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/89613",
+  "image": "https://www.artic.edu/iiif/2/d172ada9-bd27-4b03-92ea-1abdb58b16e8/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "89613",
+  "choices": [
+   "1822",
+   "1731",
+   "1855"
+  ],
+  "answer": 0
  }
 ]
