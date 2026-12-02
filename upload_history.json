@@ -988,5 +988,25 @@
     "video_id": "l_bJyYTscfo",
     "privacy": "public",
     "uploaded_at": "2026-12-02T04:00:34+00:00"
+  },
+  {
+    "number": 62,
+    "key": "met:436574",
+    "source": "met",
+    "id": "436574",
+    "date": "2026-12-03",
+    "title": "[62] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1595",
+    "artist": "El Greco",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "key2": null,
+    "teaser": null,
+    "video_id": "TBwnB3nsRu8",
+    "privacy": "public",
+    "uploaded_at": "2026-12-02T16:02:27+00:00"
   }
 ]
