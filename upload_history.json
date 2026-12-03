@@ -1028,5 +1028,25 @@
     "video_id": "aE-HuJjtJT8",
     "privacy": "public",
     "uploaded_at": "2026-12-03T04:01:03+00:00"
+  },
+  {
+    "number": 64,
+    "key": "met:489102",
+    "source": "met",
+    "id": "489102",
+    "date": "2026-12-04",
+    "title": "[64] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1918",
+    "artist": "Amedeo Modigliani",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "key2": null,
+    "teaser": null,
+    "video_id": "jVTOxuBVFIQ",
+    "privacy": "public",
+    "uploaded_at": "2026-12-03T16:01:33+00:00"
   }
 ]

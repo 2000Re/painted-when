@@ -1447,5 +1447,28 @@
    "1676"
   ],
   "answer": 0
+ },
+ {
+  "number": 64,
+  "slug": "64-girl-in-a-sailor-s-blouse",
+  "video_id": "jVTOxuBVFIQ",
+  "uploaded_at": "2026-12-03T16:01:33+00:00",
+  "title": "Girl in a Sailor's Blouse",
+  "artist": "Amedeo Modigliani",
+  "artist_bio": "Italian, Livorno 1884–1920 Paris",
+  "artist_unknown": false,
+  "date": "1918",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/489102",
+  "image": "https://images.metmuseum.org/CRDImages/ma/web-large/CT_2860.jpg",
+  "source": "met",
+  "id": "489102",
+  "choices": [
+   "1832",
+   "1771",
+   "1918"
+  ],
+  "answer": 2
  }
 ]
