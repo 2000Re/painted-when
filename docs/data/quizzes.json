@@ -1424,5 +1424,28 @@
    "1595"
   ],
   "answer": 2
+ },
+ {
+  "number": 63,
+  "slug": "63-a-sunday-on-la-grande-jatte-1884",
+  "video_id": "aE-HuJjtJT8",
+  "uploaded_at": "2026-12-03T04:01:03+00:00",
+  "title": "A Sunday on La Grande Jatte — 1884",
+  "artist": "Georges Seurat",
+  "artist_bio": "French, 1859–1891",
+  "artist_unknown": false,
+  "date": "1884–86, border added 1888–89",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/27992",
+  "image": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "27992",
+  "choices": [
+   "1884",
+   "1965",
+   "1676"
+  ],
+  "answer": 0
  }
 ]

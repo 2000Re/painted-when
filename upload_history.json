@@ -1008,5 +1008,25 @@
     "video_id": "TBwnB3nsRu8",
     "privacy": "public",
     "uploaded_at": "2026-12-02T16:02:27+00:00"
+  },
+  {
+    "number": 63,
+    "key": "aic:27992",
+    "source": "aic",
+    "id": "27992",
+    "date": "2026-12-03",
+    "title": "[63] When did Georges Seurat paint this? 🎨 Art Quiz",
+    "answer": "1884",
+    "artist": "Georges Seurat",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "artist",
+    "ending": "loop_short",
+    "format": "year",
+    "key2": null,
+    "teaser": null,
+    "video_id": "aE-HuJjtJT8",
+    "privacy": "public",
+    "uploaded_at": "2026-12-03T04:01:03+00:00"
   }
 ]
