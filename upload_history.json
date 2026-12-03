@@ -9,7 +9,8 @@
     "answer": "1889",
     "video_id": "scBZPbf24tc",
     "privacy": "public",
-    "uploaded_at": "2026-11-05T12:00:16+00:00"
+    "uploaded_at": "2026-11-05T12:00:16+00:00",
+    "category": null
   },
   {
     "number": 2,
@@ -21,7 +22,8 @@
     "answer": "1797",
     "video_id": "wRHEC9Mbxf8",
     "privacy": "public",
-    "uploaded_at": "2026-11-06T06:53:57+00:00"
+    "uploaded_at": "2026-11-06T06:53:57+00:00",
+    "category": null
   },
   {
     "number": 3,
@@ -33,7 +35,8 @@
     "answer": "1653",
     "video_id": "NTXnOQDTWW4",
     "privacy": "public",
-    "uploaded_at": "2026-11-06T22:18:35+00:00"
+    "uploaded_at": "2026-11-06T22:18:35+00:00",
+    "category": null
   },
   {
     "number": 4,
@@ -45,7 +48,8 @@
     "answer": "1888",
     "video_id": "a4ZOcDdzkGs",
     "privacy": "public",
-    "uploaded_at": "2026-11-07T01:18:40+00:00"
+    "uploaded_at": "2026-11-07T01:18:40+00:00",
+    "category": null
   },
   {
     "number": 5,
@@ -57,7 +61,8 @@
     "answer": "1655",
     "video_id": "NaAQddhUZ1I",
     "privacy": "public",
-    "uploaded_at": "2026-11-07T22:18:49+00:00"
+    "uploaded_at": "2026-11-07T22:18:49+00:00",
+    "category": null
   },
   {
     "number": 6,
@@ -70,7 +75,8 @@
     "artist": "Paul Gauguin",
     "video_id": "v79pNCIf88M",
     "privacy": "public",
-    "uploaded_at": "2026-11-08T01:18:53+00:00"
+    "uploaded_at": "2026-11-08T01:18:53+00:00",
+    "category": null
   },
   {
     "number": 7,
@@ -84,7 +90,8 @@
     "variant": "hook",
     "video_id": "nkYK5X9779w",
     "privacy": "public",
-    "uploaded_at": "2026-11-08T13:18:33+00:00"
+    "uploaded_at": "2026-11-08T13:18:33+00:00",
+    "category": null
   },
   {
     "number": 8,
@@ -98,7 +105,8 @@
     "variant": "hook",
     "video_id": "4lxUq4eqWxg",
     "privacy": "public",
-    "uploaded_at": "2026-11-08T22:18:42+00:00"
+    "uploaded_at": "2026-11-08T22:18:42+00:00",
+    "category": null
   },
   {
     "number": 9,
@@ -112,7 +120,8 @@
     "variant": "base",
     "video_id": "yqyKamiMM6Q",
     "privacy": "public",
-    "uploaded_at": "2026-11-09T01:18:20+00:00"
+    "uploaded_at": "2026-11-09T01:18:20+00:00",
+    "category": null
   },
   {
     "number": 10,
@@ -126,7 +135,8 @@
     "variant": "base",
     "video_id": "j0zQ3_rltKE",
     "privacy": "public",
-    "uploaded_at": "2026-11-09T13:18:48+00:00"
+    "uploaded_at": "2026-11-09T13:18:48+00:00",
+    "category": null
   },
   {
     "number": 11,
@@ -140,7 +150,8 @@
     "variant": "base",
     "video_id": "IFtUe8qe7Ac",
     "privacy": "public",
-    "uploaded_at": "2026-11-09T17:19:18+00:00"
+    "uploaded_at": "2026-11-09T17:19:18+00:00",
+    "category": null
   },
   {
     "number": 12,
@@ -154,7 +165,8 @@
     "variant": "base",
     "video_id": "jfsUjzH8s9c",
     "privacy": "public",
-    "uploaded_at": "2026-11-09T22:18:48+00:00"
+    "uploaded_at": "2026-11-09T22:18:48+00:00",
+    "category": null
   },
   {
     "number": 13,
@@ -168,7 +180,8 @@
     "variant": "hook",
     "video_id": "9AEL9QmHy2c",
     "privacy": "public",
-    "uploaded_at": "2026-11-10T01:18:22+00:00"
+    "uploaded_at": "2026-11-10T01:18:22+00:00",
+    "category": null
   },
   {
     "number": 14,
@@ -182,7 +195,8 @@
     "variant": "hook",
     "video_id": "Rfee7rN-e0g",
     "privacy": "public",
-    "uploaded_at": "2026-11-10T13:27:06+00:00"
+    "uploaded_at": "2026-11-10T13:27:06+00:00",
+    "category": null
   },
   {
     "number": 15,
@@ -196,7 +210,8 @@
     "variant": "hook",
     "video_id": "Eg9JuuST6y0",
     "privacy": "public",
-    "uploaded_at": "2026-11-10T17:18:34+00:00"
+    "uploaded_at": "2026-11-10T17:18:34+00:00",
+    "category": null
   },
   {
     "number": 16,
@@ -210,7 +225,8 @@
     "variant": "hook",
     "video_id": "GqJbHjQl5Sg",
     "privacy": "public",
-    "uploaded_at": "2026-11-10T22:18:28+00:00"
+    "uploaded_at": "2026-11-10T22:18:28+00:00",
+    "category": null
   },
   {
     "number": 17,
@@ -224,7 +240,8 @@
     "variant": "base",
     "video_id": "LBimzn6Y-y0",
     "privacy": "public",
-    "uploaded_at": "2026-11-11T01:18:46+00:00"
+    "uploaded_at": "2026-11-11T01:18:46+00:00",
+    "category": null
   },
   {
     "number": 18,
@@ -239,7 +256,8 @@
     "has_face": true,
     "video_id": "clLvbNXdHs4",
     "privacy": "public",
-    "uploaded_at": "2026-11-11T13:19:24+00:00"
+    "uploaded_at": "2026-11-11T13:19:24+00:00",
+    "category": null
   },
   {
     "number": 19,
@@ -254,7 +272,8 @@
     "has_face": true,
     "video_id": "cIPiAAIwGgY",
     "privacy": "public",
-    "uploaded_at": "2026-11-11T17:18:49+00:00"
+    "uploaded_at": "2026-11-11T17:18:49+00:00",
+    "category": null
   },
   {
     "number": 20,
@@ -269,7 +288,8 @@
     "has_face": true,
     "video_id": "_Kh_hSKOt1I",
     "privacy": "public",
-    "uploaded_at": "2026-11-11T22:19:52+00:00"
+    "uploaded_at": "2026-11-11T22:19:52+00:00",
+    "category": null
   },
   {
     "number": 21,
@@ -284,7 +304,8 @@
     "has_face": true,
     "video_id": "8m8gCcQTfZg",
     "privacy": "public",
-    "uploaded_at": "2026-11-12T01:18:44+00:00"
+    "uploaded_at": "2026-11-12T01:18:44+00:00",
+    "category": null
   },
   {
     "number": 22,
@@ -299,7 +320,8 @@
     "has_face": true,
     "video_id": "jsO0DVrY8Qg",
     "privacy": "public",
-    "uploaded_at": "2026-11-12T22:23:55+00:00"
+    "uploaded_at": "2026-11-12T22:23:55+00:00",
+    "category": null
   },
   {
     "number": 23,
@@ -314,7 +336,8 @@
     "has_face": true,
     "video_id": "aMcb_HXaENQ",
     "privacy": "public",
-    "uploaded_at": "2026-11-13T01:18:32+00:00"
+    "uploaded_at": "2026-11-13T01:18:32+00:00",
+    "category": null
   },
   {
     "number": 24,
@@ -329,7 +352,8 @@
     "has_face": true,
     "video_id": "u1MLNAM8QaA",
     "privacy": "public",
-    "uploaded_at": "2026-11-13T22:19:25+00:00"
+    "uploaded_at": "2026-11-13T22:19:25+00:00",
+    "category": null
   },
   {
     "number": 25,
@@ -344,7 +368,8 @@
     "has_face": true,
     "video_id": "mEfebwlpBHI",
     "privacy": "public",
-    "uploaded_at": "2026-11-14T01:18:57+00:00"
+    "uploaded_at": "2026-11-14T01:18:57+00:00",
+    "category": null
   },
   {
     "number": 26,
@@ -359,7 +384,8 @@
     "has_face": true,
     "video_id": "XEWizxGYYzU",
     "privacy": "public",
-    "uploaded_at": "2026-11-14T22:19:06+00:00"
+    "uploaded_at": "2026-11-14T22:19:06+00:00",
+    "category": null
   },
   {
     "number": 27,
@@ -375,7 +401,8 @@
     "title_style": "classic",
     "video_id": "YABMYq4Zk0o",
     "privacy": "public",
-    "uploaded_at": "2026-11-15T01:18:49+00:00"
+    "uploaded_at": "2026-11-15T01:18:49+00:00",
+    "category": null
   },
   {
     "number": 28,
@@ -391,7 +418,8 @@
     "title_style": "artist_but_when",
     "video_id": "qr1fr7WFK18",
     "privacy": "public",
-    "uploaded_at": "2026-11-15T22:19:33+00:00"
+    "uploaded_at": "2026-11-15T22:19:33+00:00",
+    "category": null
   },
   {
     "number": 29,
@@ -407,7 +435,8 @@
     "title_style": "work",
     "video_id": "nARCT0AIU30",
     "privacy": "public",
-    "uploaded_at": "2026-11-16T01:18:56+00:00"
+    "uploaded_at": "2026-11-16T01:18:56+00:00",
+    "category": null
   },
   {
     "number": 30,
@@ -423,7 +452,8 @@
     "title_style": "how_old",
     "video_id": "hOKxysS3i4M",
     "privacy": "public",
-    "uploaded_at": "2026-11-16T22:19:28+00:00"
+    "uploaded_at": "2026-11-16T22:19:28+00:00",
+    "category": null
   },
   {
     "number": 31,
@@ -439,7 +469,8 @@
     "title_style": "artist_year",
     "video_id": "LqmFBJKXZbA",
     "privacy": "public",
-    "uploaded_at": "2026-11-17T01:18:48+00:00"
+    "uploaded_at": "2026-11-17T01:18:48+00:00",
+    "category": null
   },
   {
     "number": 32,
@@ -455,7 +486,8 @@
     "title_style": "classic",
     "video_id": "is80msEUS5k",
     "privacy": "public",
-    "uploaded_at": "2026-11-18T01:18:59+00:00"
+    "uploaded_at": "2026-11-18T01:18:59+00:00",
+    "category": null
   },
   {
     "number": 33,
@@ -471,7 +503,8 @@
     "title_style": "artist_year",
     "video_id": "XMMIXn8zIjs",
     "privacy": "public",
-    "uploaded_at": "2026-11-18T14:00:45+00:00"
+    "uploaded_at": "2026-11-18T14:00:45+00:00",
+    "category": null
   },
   {
     "number": 34,
@@ -487,7 +520,8 @@
     "title_style": "classic",
     "video_id": "C2pY3rNQ9cw",
     "privacy": "public",
-    "uploaded_at": "2026-11-19T01:31:00+00:00"
+    "uploaded_at": "2026-11-19T01:31:00+00:00",
+    "category": null
   },
   {
     "number": 35,
@@ -503,7 +537,8 @@
     "title_style": "zoom",
     "video_id": "5OUEf9g56Go",
     "privacy": "public",
-    "uploaded_at": "2026-11-19T13:19:11+00:00"
+    "uploaded_at": "2026-11-19T13:19:11+00:00",
+    "category": null
   },
   {
     "number": 36,
@@ -519,7 +554,8 @@
     "title_style": "classic",
     "video_id": "UvCmEgBJrjA",
     "privacy": "public",
-    "uploaded_at": "2026-11-20T01:18:45+00:00"
+    "uploaded_at": "2026-11-20T01:18:45+00:00",
+    "category": null
   },
   {
     "number": 37,
@@ -535,7 +571,8 @@
     "title_style": "masterpiece",
     "video_id": "BdVSGreVeWU",
     "privacy": "public",
-    "uploaded_at": "2026-11-20T13:43:42+00:00"
+    "uploaded_at": "2026-11-20T13:43:42+00:00",
+    "category": null
   },
   {
     "number": 38,
@@ -552,7 +589,8 @@
     "ending": "loop",
     "video_id": "INipQMNX1zY",
     "privacy": "public",
-    "uploaded_at": "2026-11-21T01:18:54+00:00"
+    "uploaded_at": "2026-11-21T01:18:54+00:00",
+    "category": null
   },
   {
     "number": 39,
@@ -569,7 +607,8 @@
     "ending": "loop_short",
     "video_id": "Hw6NkzyXeq8",
     "privacy": "public",
-    "uploaded_at": "2026-11-21T13:19:04+00:00"
+    "uploaded_at": "2026-11-21T13:19:04+00:00",
+    "category": null
   },
   {
     "number": 40,
@@ -587,7 +626,8 @@
     "format": "fashion",
     "video_id": "-JdSTpKtupI",
     "privacy": "public",
-    "uploaded_at": "2026-11-22T01:19:00+00:00"
+    "uploaded_at": "2026-11-22T01:19:00+00:00",
+    "category": null
   },
   {
     "number": 41,
@@ -605,7 +645,8 @@
     "format": "year",
     "video_id": "Sy5tFxscHd8",
     "privacy": "public",
-    "uploaded_at": "2026-11-22T13:18:49+00:00"
+    "uploaded_at": "2026-11-22T13:18:49+00:00",
+    "category": null
   },
   {
     "number": 42,
@@ -623,7 +664,8 @@
     "format": "year",
     "video_id": "Lp_u6NBaOws",
     "privacy": "public",
-    "uploaded_at": "2026-11-23T01:19:07+00:00"
+    "uploaded_at": "2026-11-23T01:19:07+00:00",
+    "category": null
   },
   {
     "number": 43,
@@ -641,7 +683,8 @@
     "format": "year",
     "video_id": "x8KA4jIt2Ts",
     "privacy": "public",
-    "uploaded_at": "2026-11-23T04:18:58+00:00"
+    "uploaded_at": "2026-11-23T04:18:58+00:00",
+    "category": null
   },
   {
     "number": 44,
@@ -659,7 +702,8 @@
     "format": "year",
     "video_id": "vIsrBVXk1Pg",
     "privacy": "public",
-    "uploaded_at": "2026-11-23T16:18:59+00:00"
+    "uploaded_at": "2026-11-23T16:18:59+00:00",
+    "category": null
   },
   {
     "number": 45,
@@ -677,7 +721,8 @@
     "format": "fashion",
     "video_id": "L4_exBgsavM",
     "privacy": "public",
-    "uploaded_at": "2026-11-24T04:59:48+00:00"
+    "uploaded_at": "2026-11-24T04:59:48+00:00",
+    "category": null
   },
   {
     "number": 46,
@@ -696,7 +741,8 @@
     "teaser": 1,
     "video_id": "YTiKH-bQSWk",
     "privacy": "public",
-    "uploaded_at": "2026-11-24T15:19:09+00:00"
+    "uploaded_at": "2026-11-24T15:19:09+00:00",
+    "category": null
   },
   {
     "number": 47,
@@ -715,7 +761,8 @@
     "teaser": null,
     "video_id": "RuBaoHcLhaY",
     "privacy": "public",
-    "uploaded_at": "2026-11-25T03:19:08+00:00"
+    "uploaded_at": "2026-11-25T03:19:08+00:00",
+    "category": null
   },
   {
     "number": 48,
@@ -734,7 +781,8 @@
     "teaser": 2,
     "video_id": "TbIQLsXIN5g",
     "privacy": "public",
-    "uploaded_at": "2026-11-25T15:19:07+00:00"
+    "uploaded_at": "2026-11-25T15:19:07+00:00",
+    "category": null
   },
   {
     "number": 49,
@@ -753,7 +801,8 @@
     "teaser": null,
     "video_id": "Fkh1S-mOXvM",
     "privacy": "public",
-    "uploaded_at": "2026-11-26T03:22:49+00:00"
+    "uploaded_at": "2026-11-26T03:22:49+00:00",
+    "category": null
   },
   {
     "number": 50,
@@ -772,7 +821,8 @@
     "teaser": null,
     "video_id": "MOGN8V7eoVs",
     "privacy": "public",
-    "uploaded_at": "2026-11-26T15:18:30+00:00"
+    "uploaded_at": "2026-11-26T15:18:30+00:00",
+    "category": null
   },
   {
     "number": 51,
@@ -791,7 +841,8 @@
     "teaser": null,
     "video_id": "11jPTjaSc34",
     "privacy": "public",
-    "uploaded_at": "2026-11-27T03:18:38+00:00"
+    "uploaded_at": "2026-11-27T03:18:38+00:00",
+    "category": null
   },
   {
     "number": 52,
@@ -810,7 +861,8 @@
     "teaser": null,
     "video_id": "HFNlDLWNOY8",
     "privacy": "public",
-    "uploaded_at": "2026-11-27T15:19:03+00:00"
+    "uploaded_at": "2026-11-27T15:19:03+00:00",
+    "category": null
   },
   {
     "number": 53,
@@ -829,7 +881,8 @@
     "teaser": null,
     "video_id": "5O4rAtFtzgw",
     "privacy": "public",
-    "uploaded_at": "2026-11-28T03:18:47+00:00"
+    "uploaded_at": "2026-11-28T03:18:47+00:00",
+    "category": null
   },
   {
     "number": 54,
@@ -848,7 +901,8 @@
     "teaser": null,
     "video_id": "_DYDpz5CJgQ",
     "privacy": "public",
-    "uploaded_at": "2026-11-28T15:18:52+00:00"
+    "uploaded_at": "2026-11-28T15:18:52+00:00",
+    "category": "header"
   },
   {
     "number": 55,
@@ -867,7 +921,8 @@
     "teaser": null,
     "video_id": "cMABnlD6MmM",
     "privacy": "public",
-    "uploaded_at": "2026-11-29T03:19:13+00:00"
+    "uploaded_at": "2026-11-29T03:19:13+00:00",
+    "category": "plain"
   },
   {
     "number": 56,
@@ -887,7 +942,8 @@
     "teaser": null,
     "video_id": "mgsVpIsLatQ",
     "privacy": "public",
-    "uploaded_at": "2026-11-29T15:18:44+00:00"
+    "uploaded_at": "2026-11-29T15:18:44+00:00",
+    "category": "plain"
   },
   {
     "number": 57,
@@ -907,7 +963,8 @@
     "teaser": null,
     "video_id": "qZgc1Nb_Mi8",
     "privacy": "public",
-    "uploaded_at": "2026-11-30T03:19:20+00:00"
+    "uploaded_at": "2026-11-30T03:19:20+00:00",
+    "category": "header"
   },
   {
     "number": 58,
@@ -927,7 +984,8 @@
     "teaser": null,
     "video_id": "17IF3jinONM",
     "privacy": "public",
-    "uploaded_at": "2026-11-30T16:01:20+00:00"
+    "uploaded_at": "2026-11-30T16:01:20+00:00",
+    "category": "header"
   },
   {
     "number": 59,
@@ -947,7 +1005,8 @@
     "teaser": null,
     "video_id": "eWYvSout8Y4",
     "privacy": "public",
-    "uploaded_at": "2026-12-01T04:01:00+00:00"
+    "uploaded_at": "2026-12-01T04:01:00+00:00",
+    "category": "plain"
   },
   {
     "number": 60,
@@ -967,7 +1026,8 @@
     "teaser": null,
     "video_id": "RptL9quCvNo",
     "privacy": "public",
-    "uploaded_at": "2026-12-01T16:03:25+00:00"
+    "uploaded_at": "2026-12-01T16:03:25+00:00",
+    "category": "plain"
   },
   {
     "number": 61,
@@ -987,7 +1047,8 @@
     "teaser": null,
     "video_id": "l_bJyYTscfo",
     "privacy": "public",
-    "uploaded_at": "2026-12-02T04:00:34+00:00"
+    "uploaded_at": "2026-12-02T04:00:34+00:00",
+    "category": "header"
   },
   {
     "number": 62,
@@ -1007,7 +1068,8 @@
     "teaser": null,
     "video_id": "TBwnB3nsRu8",
     "privacy": "public",
-    "uploaded_at": "2026-12-02T16:02:27+00:00"
+    "uploaded_at": "2026-12-02T16:02:27+00:00",
+    "category": "header"
   },
   {
     "number": 63,
@@ -1027,7 +1089,8 @@
     "teaser": null,
     "video_id": "aE-HuJjtJT8",
     "privacy": "public",
-    "uploaded_at": "2026-12-03T04:01:03+00:00"
+    "uploaded_at": "2026-12-03T04:01:03+00:00",
+    "category": "plain"
   },
   {
     "number": 64,
@@ -1047,6 +1110,7 @@
     "teaser": null,
     "video_id": "jVTOxuBVFIQ",
     "privacy": "public",
-    "uploaded_at": "2026-12-03T16:01:33+00:00"
+    "uploaded_at": "2026-12-03T16:01:33+00:00",
+    "category": "plain"
   }
 ]
