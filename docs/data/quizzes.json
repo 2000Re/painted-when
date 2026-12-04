@@ -1470,5 +1470,28 @@
    "1918"
   ],
   "answer": 2
+ },
+ {
+  "number": 65,
+  "slug": "65-portrait-of-don-juan-of-austria",
+  "video_id": "ijsoTYSUyqU",
+  "uploaded_at": "2026-12-04T04:00:54+00:00",
+  "title": "Portrait of Don Juan of Austria",
+  "artist": "Alonso Sánchez Coello",
+  "artist_bio": "Spanish, 1531/32–1588",
+  "artist_unknown": false,
+  "date": "1559–60",
+  "medium": "Oil on panel, transferred to canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/80540",
+  "image": "https://www.artic.edu/iiif/2/b978b0e6-455e-8800-40c4-fe044f8196fe/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "80540",
+  "choices": [
+   "1500s",
+   "1600s",
+   "1700s"
+  ],
+  "answer": 0
  }
 ]

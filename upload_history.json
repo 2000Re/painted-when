@@ -1112,5 +1112,26 @@
     "privacy": "public",
     "uploaded_at": "2026-12-03T16:01:33+00:00",
     "category": "plain"
+  },
+  {
+    "number": 65,
+    "key": "aic:80540",
+    "source": "aic",
+    "id": "80540",
+    "date": "2026-12-04",
+    "title": "[65] Which century? The clothes are the clue 🎨",
+    "answer": "1500s",
+    "artist": "Alonso Sánchez Coello",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "fashion_century",
+    "ending": "loop_short",
+    "format": "fashion",
+    "category": "header",
+    "key2": null,
+    "teaser": null,
+    "video_id": "ijsoTYSUyqU",
+    "privacy": "public",
+    "uploaded_at": "2026-12-04T04:00:54+00:00"
   }
 ]
