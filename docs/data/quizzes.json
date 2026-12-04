@@ -1493,5 +1493,28 @@
    "1700s"
   ],
   "answer": 0
+ },
+ {
+  "number": 66,
+  "slug": "66-akasaka",
+  "video_id": "nCsUNj17USw",
+  "uploaded_at": "2026-12-04T16:01:11+00:00",
+  "title": "Akasaka",
+  "artist": "Katsushika Hokusai",
+  "artist_bio": "Japanese, 1760-1849",
+  "artist_unknown": false,
+  "date": "c. 1806",
+  "medium": "Color woodblock print; chuban",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/2985",
+  "image": "https://www.artic.edu/iiif/2/5c347490-881e-7f16-bb2a-ad70f0ce1c8c/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "2985",
+  "choices": [
+   "1806",
+   "1864",
+   "1759"
+  ],
+  "answer": 0
  }
 ]

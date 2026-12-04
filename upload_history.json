@@ -1133,5 +1133,26 @@
     "video_id": "ijsoTYSUyqU",
     "privacy": "public",
     "uploaded_at": "2026-12-04T04:00:54+00:00"
+  },
+  {
+    "number": 66,
+    "key": "aic:2985",
+    "source": "aic",
+    "id": "2985",
+    "date": "2026-12-05",
+    "title": "[66] Ukiyo-e quiz: guess the year this print was made 🗾",
+    "answer": "1806",
+    "artist": "Katsushika Hokusai",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "ukiyoe_guess",
+    "ending": "loop_short",
+    "format": "ukiyoe",
+    "category": "header",
+    "key2": null,
+    "teaser": null,
+    "video_id": "nCsUNj17USw",
+    "privacy": "public",
+    "uploaded_at": "2026-12-04T16:01:11+00:00"
   }
 ]
