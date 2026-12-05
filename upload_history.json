@@ -1154,5 +1154,26 @@
     "video_id": "nCsUNj17USw",
     "privacy": "public",
     "uploaded_at": "2026-12-04T16:01:11+00:00"
+  },
+  {
+    "number": 67,
+    "key": "met:437898",
+    "source": "met",
+    "id": "437898",
+    "date": "2026-12-05",
+    "title": "[67] Which was painted first? 🎨 Art Quiz",
+    "answer": "Bottom",
+    "artist": "Élisabeth Louise Vigée Le Brun",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "pair_first",
+    "ending": "pair",
+    "format": "pair",
+    "category": null,
+    "key2": "met:437874",
+    "teaser": null,
+    "video_id": "Hclp_fnOGY4",
+    "privacy": "public",
+    "uploaded_at": "2026-12-05T04:00:30+00:00"
   }
 ]
