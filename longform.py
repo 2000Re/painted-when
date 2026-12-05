@@ -504,7 +504,13 @@ def description(number, rounds, starts):
     return "\n".join(lines)
 
 
+LONG_FORMAT = "artist"     # 2026-12-05〜 クイズ(quiz)をやめて「〇〇を描いた順に」(artist_long.py)
+
+
 def build(args):
+    if LONG_FORMAT == "artist" and not getattr(args, "quiz", False):
+        import artist_long
+        return artist_long.build(args, sys.modules[__name__])
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     hp = Path(args.history) if args.history else None
@@ -601,7 +607,8 @@ def upload(args):
             detail = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else str(e)
             print(f"警告: サムネイルを設定できませんでした(YouTube Studio で設定してください): {detail}", file=sys.stderr)
     history.append({
-        "number": meta["number"], "keys": meta["keys"], "date": meta["date"], "title": meta["title"],
+        "number": meta["number"], "keys": meta["keys"], "artist": meta.get("artist"), "date": meta["date"],
+        "title": meta["title"],
         "seconds": meta["seconds"], "video_id": vid, "privacy": privacy, "publish_at": publish_at,
         "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     })
@@ -614,6 +621,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--history", default=str(HISTORY))
     ap.add_argument("--tts", choices=["google", "dummy"], default="google")
+    ap.add_argument("--quiz", action="store_true", help="10問のクイズ(Art History Timeline)で作る(2026-12-05 まで)")
     ap.add_argument("--rounds", type=int, help=f"問題の数(既定 {ROUNDS})")
     ap.add_argument("--source", choices=["both", "met", "aic"], default="both")
     ap.add_argument("--seed")
