@@ -459,3 +459,8 @@ WTB の国のリクエストと同じ作り。`scan_requests.py`(毎日 `.github
 `artist_requests.ENABLED` が True のとき、「何年に描かれた？」の回で、まだ出していないリクエストの画家の作品を先に出す(`priority: true` を先に)。
 題名の頭に「Viewer request:」、説明欄の最初に「Requested in the comments」。投稿すると `done` と `video_id` が入る。
 人気の画家の実験(12/5〜)が終わってから True にする。
+
+## 2026-12-05: 「1チャンネル1つずつ」の決まりをやめ、12/5 に作った仕組みをすべてオンにした
+
+ユーザーの依頼。結果は 12/19 の確認で、オンにした日(12/5)の前後で比べる(どれが効いたかは切り分けにくい前提)。
+Shorts のサムネイル(`youtube_upload.SHORTS_THUMBNAIL = True`)もオン。

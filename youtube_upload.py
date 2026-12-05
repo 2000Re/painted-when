@@ -31,7 +31,7 @@ class TokenInvalid(Exception):
 
 
 # Shorts のサムネイルを API で設定する(shorts_thumb.py、12/5 の議題8)。チャンネルの実験が終わってから True にする
-SHORTS_THUMBNAIL = False
+SHORTS_THUMBNAIL = True
 
 
 def set_output(name, value):
