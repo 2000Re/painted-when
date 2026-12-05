@@ -15,7 +15,7 @@ from pathlib import Path
 
 import artists
 
-ENABLED = False           # PW の「人気の画家」の実験が終わってから True にする
+ENABLED = True           # PW の「人気の画家」の実験が終わってから True にする
 ROOT = Path(__file__).resolve().parent
 FILE = ROOT / "requests.json"
 # 名字だけで呼ばれることの多い画家(5文字以上で、ほかの言葉と取り違えにくいもの)
