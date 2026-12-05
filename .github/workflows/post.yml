@@ -70,6 +70,9 @@ jobs:
         # 冒頭は今の版(base)だけ。フック版(hook)との比較は、3日目の再生数の平均が base 494・hook 273
         # (2026-11-17 の stats.md)だったので終了した
         run: python art_shorts.py --source auto --variant base --history upload_history.json --tts google --out out
+      - name: Make the Shorts thumbnail
+        run: python shorts_thumb.py out
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: video
