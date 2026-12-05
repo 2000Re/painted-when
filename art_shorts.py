@@ -402,13 +402,56 @@ FACE_TRIES = 8          # 顔のない作品を探す候補の数。見つから
 PER_ARTIST = 2          # 1人の画家から出す候補の数(画家がかたよらないように)
 
 
+# 人気の画家を少し多めに(2026-12-05〜)。モディリアーニ(3日目 1,027・904)やゴーギャン(1,276・837)のように、
+# 一目で分かる画風の画家の回が、全回の中央値(約500)の2倍前後見られていたため
+POPULAR_WEIGHT = 1.5      # 選ばれやすさ
+POPULAR_RATIO = 1.5       # 画家の平均が全回の中央値のこの倍以上なら人気
+POPULAR_MIN = 2           # 2本以上出た画家だけ(1本だけ当たった画家は入れない)
+
+
+def popular_artists(history_path=HERE / "upload_history.json", stats_path=HERE / "stats.json"):
+    """人気の画家(artists.FAMOUS の名前)の集合。stats.json の3日目の再生数(なければ、投稿から72時間以上たった
+    最新の再生数)の、画家ごとの平均が、全回の中央値の POPULAR_RATIO 倍以上の画家。数字がなければ空。"""
+    import artists
+    import statistics
+    try:
+        history = json.loads(Path(history_path).read_text())
+        stats = json.loads(Path(stats_path).read_text())
+    except (OSError, ValueError):
+        return set()
+
+    def views(n):
+        st = stats.get(str(n), {})
+        d3 = (st.get("day3") or {}).get("views")
+        if d3 is not None:
+            return d3
+        lt = st.get("latest") or {}
+        return lt.get("views") if (lt.get("age_h") or 0) >= 72 else None
+
+    by, every = {}, []
+    for h in history:
+        v = views(h.get("number"))
+        if v is None:
+            continue
+        every.append(v)
+        name = artists.find(h.get("artist") or "", "") if h.get("artist") else None
+        if name:
+            by.setdefault(name, []).append(v)
+    if len(every) < 10:
+        return set()
+    med = statistics.median(every)
+    return {n for n, vs in by.items() if len(vs) >= POPULAR_MIN and statistics.mean(vs) >= POPULAR_RATIO * med}
+
+
 def _famous_candidates(src, rng, used, accept, avoid_artists):
     """有名な画家の本人の作品で、未使用・クイズに使えるものを、画家ごとに順に出す。"""
     import artists
     ok = lambda a: a is not None and not is_nude(a) and (accept is None or accept(a))
     used_ids = {u["id"] for u in used if u.get("source") == src.name}
     names = [n for n, _ in artists.FAMOUS]
-    rng.shuffle(names)
+    # 人気の画家(popular_artists)は選ばれやすく(重み POPULAR_WEIGHT)。重みつきの並べ替え(乱数 ** (1/重み) の大きい順)
+    popular = popular_artists()
+    names.sort(key=lambda n: -(rng.random() ** (1 / (POPULAR_WEIGHT if n in popular else 1.0))))
     names.sort(key=lambda n: n in avoid_artists)   # 直近の画家は後回し(順番は保つ)
     errors = 0
     for name in names[:12]:
@@ -1316,7 +1359,8 @@ def main():
     if style == "quiz":
         # 選択肢は作品ごとに決める(同じ作品なら何度作っても同じ選択肢)
         # 冒頭の帯(quiz.Quiz の header)を4本に2本。人物画の比べ方(偶数・奇数)と重ならないよう、番号を4で割った余りで決める
-        header = args.opening == "header" or (args.opening == "auto" and args.history and (len(history) + 1) % 4 in (1, 2))
+        # 冒頭の帯は 2026-12-05 に比べるのをやめた(帯ありの回の3日目が平均 557、帯なしが 920)。--opening header で作ることはできる
+        header = args.opening == "header"
         q = quiz.Quiz(art, img, random.Random(f"{art['source']}:{art['id']}"), max_year=int(today[:4]),
                       fashion=fashion_item, header=bool(header))
         art["quiz"] = {"question": "Which century? Check the clothes!" if fashion_item else
