@@ -24,8 +24,13 @@ VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos?part=processingDetail
 THUMB_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={}"
 
 
-def make(out, video="video.mp4"):
+def make(out, video=None):
     out = Path(out)
+    if video is None:                      # 動画のファイル名は meta.json の video(GFS・PW は回ごとに名前が違う)
+        try:
+            video = json.loads((out / "meta.json").read_text()).get("video") or "video.mp4"
+        except (OSError, ValueError):
+            video = "video.mp4"
     src = out / video
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
                                capture_output=True, text=True, check=True).stdout.strip())
