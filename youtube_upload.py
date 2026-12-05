@@ -198,6 +198,18 @@ def main():
     import playlists
     playlists.add_after_upload(token, history[-1])
 
+    # 視聴者のリクエストの回なら、requests.json に済みと書く(artist_requests.py)
+    if meta.get("request_id") is not None:
+        rp = Path(__file__).parent / "requests.json"
+        try:
+            reqs = json.loads(rp.read_text() or "[]")
+            for r in reqs:
+                if r.get("id") == meta["request_id"]:
+                    r["done"], r["video_id"] = meta["number"], video_id
+            rp.write_text(json.dumps(reqs, ensure_ascii=False, indent=2) + "\n")
+        except (OSError, ValueError) as e:
+            print(f"警告: requests.json を更新できませんでした: {e}", file=sys.stderr)
+
     if SHORTS_THUMBNAIL:                    # 処理が終わるのを待ってからサムネイルを設定する(失敗しても投稿は止めない)
         try:
             import shorts_thumb

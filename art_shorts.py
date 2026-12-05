@@ -443,7 +443,7 @@ def popular_artists(history_path=HERE / "upload_history.json", stats_path=HERE /
     return {n for n, vs in by.items() if len(vs) >= POPULAR_MIN and statistics.mean(vs) >= POPULAR_RATIO * med}
 
 
-def _famous_candidates(src, rng, used, accept, avoid_artists):
+def _famous_candidates(src, rng, used, accept, avoid_artists, only=None):
     """有名な画家の本人の作品で、未使用・クイズに使えるものを、画家ごとに順に出す。"""
     import artists
     ok = lambda a: a is not None and not is_nude(a) and (accept is None or accept(a))
@@ -453,6 +453,8 @@ def _famous_candidates(src, rng, used, accept, avoid_artists):
     popular = popular_artists()
     names.sort(key=lambda n: -(rng.random() ** (1 / (POPULAR_WEIGHT if n in popular else 1.0))))
     names.sort(key=lambda n: n in avoid_artists)   # 直近の画家は後回し(順番は保つ)
+    if only:                                       # 視聴者のリクエストの画家だけ(artist_requests.py)
+        names = [only]
     errors = 0
     for name in names[:12]:
         found = 0
@@ -520,13 +522,13 @@ def has_face(art):
     return bool(faces)
 
 
-def choose_famous(src, rng, used, accept=None, avoid_artists=(), avoid_faces=True, want_face=False):
+def choose_famous(src, rng, used, accept=None, avoid_artists=(), avoid_faces=True, want_face=False, only=None):
     """有名な画家(artists.FAMOUS)の本人の作品から、未使用のものを1点選ぶ。
     顔が描かれた作品は見てもらえにくい傾向があった(2026-11-17 の stats.md: 3日目の再生数の平均が
     顔あり 277・顔なし 541)ので、候補を FACE_TRIES 点まで見て、顔のない作品(風景・静物など)を優先する。
     見つからなければ最初の候補を使う(人物画も出る)。"""
     first = None
-    for i, art in enumerate(_famous_candidates(src, rng, used, accept, avoid_artists)):
+    for i, art in enumerate(_famous_candidates(src, rng, used, accept, avoid_artists, only)):
         if not avoid_faces:
             return art
         face = has_face(art)
@@ -1340,8 +1342,24 @@ def main():
                 recent = [h.get("artist") for h in history[-10:] if h.get("artist")]
                 # 2026-11-26〜 比べる: 偶数番は人物画(顔のある絵)、奇数番は顔のない絵。どちらも冒頭のアップは顔を避ける
                 portrait = (len(history) + 1) % 2 == 0
+                req = None
+                if style == "quiz" and not fashion_item and args.history:
+                    import artist_requests as AR
+                    req = AR.pick(history)
+                if req:                             # 視聴者のリクエストの画家(作品がなければ、ふつうの回にする)
+                    print(f"リクエスト #{req['id']}: {req['artist']}")
+                    try:
+                        art = choose_famous(src, rng, used, accept, want_face=portrait, only=req["artist"])
+                        art["request_id"] = req["id"]
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  リクエストの画家の作品が見つからないので、ふつうの回にします: {e}")
+                        req = None
                 try:
+                    if req:
+                        raise StopIteration
                     art = choose_famous(src, rng, used, accept, avoid_artists=recent, want_face=portrait)
+                except StopIteration:
+                    pass
                 except HTTPStatusError as e:
                     other = "aic" if src.name == "met" else "met"
                     print(f"警告: {src.name} の API が失敗し続けたので({e})、この回は {other} から選びます", file=sys.stderr)
@@ -1416,6 +1434,13 @@ def main():
                      "teaser": teaser[0] if teaser else None,   # 予告編の回なら通常動画の番号   # 「服装から当てる」回(fashion.py)と比べる    # 冒頭の場面へ戻る終わり方+作品名を読み上げない短い版(2026-11-21〜)
                      "site": site_fields(art),
                      "id": art["id"], "date": today, "video": f"{stem}.mp4", "thumbnail": f"{stem}_thumb.png"})
+        if art.get("request_id") is not None:       # 視聴者のリクエストの回(artist_requests.py)
+            meta["request_id"] = art["request_id"]
+            t = re.sub(r"^(\[\d+\]\s*)", r"\1Viewer request: ", meta["title"])
+            if len(t) <= 100:
+                meta["title"] = t
+            meta["description"] = ("🙌 Requested in the comments: more " + (art.get("famous_artist") or "") +
+                                   "! Thanks for the idea.\n\n" + meta["description"])[:4900]
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
         print(f"投稿用: {meta['title']}")
     if record:

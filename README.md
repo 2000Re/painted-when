@@ -448,3 +448,14 @@ GitHub の定期実行は数時間遅れることがあるので、公開の36�
 - 生没年が読めれば「age about 〇」と一生の帯を出す。読めなければ出さない
 - 6点そろわない画家は次の画家にする(1回に6人まで)。投稿記録の `artist` に画家
 - 試す: `python longform.py --history longform_history.json --tts dummy --out out_long`(`--quiz` で前のクイズ)
+
+## 画家のリクエスト(12/5 の議題9、`artist_requests.py`、今はオフ)
+
+WTB の国のリクエストと同じ作り。`scan_requests.py`(毎日 `.github/workflows/requests.yml`)が最近30本のコメントから有名な画家
+(artists.FAMOUS。フルネームと名字。「Van Gogh」「monet」など)を拾い、`requests_candidates.md` に一覧を作る。その回の画家は数えない。
+コメントを読むには Secret `YT_API_KEY`(YouTube Data API v3 だけに制限した API キー)が要る。なければ何もしない。
+
+出したい画家を `requests.json` に書き足す(例: `[{"id": 1, "artist": "Claude Monet", "note": "#60 のコメント", "added": "2026-12-20"}]`)。
+`artist_requests.ENABLED` が True のとき、「何年に描かれた？」の回で、まだ出していないリクエストの画家の作品を先に出す(`priority: true` を先に)。
+題名の頭に「Viewer request:」、説明欄の最初に「Requested in the comments」。投稿すると `done` と `video_id` が入る。
+人気の画家の実験(12/5〜)が終わってから True にする。
