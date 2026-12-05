@@ -2,9 +2,9 @@ name: requests
 
 # 毎日1回、最近の動画のコメントから画家の名前を拾い、requests_candidates.md(リクエストの候補)を作り直す。
 # 投稿そのものではないので、数時間遅れてもかまわない GitHub の schedule で動かす(時刻は UTC。07:41 JST ごろ)
+# 2026-12-05: コメントがほとんどないので、毎日の定期実行はしない(ユーザーの判断)。コメントが増えたら schedule を戻し、
+# Secret YT_API_KEY を足す。requests.json に手で書いたリクエストは、これがなくても出る
 on:
-  schedule:
-    - cron: "41 22 * * *"
   workflow_dispatch:
 
 concurrency:
