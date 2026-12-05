@@ -1175,5 +1175,26 @@
     "video_id": "Hclp_fnOGY4",
     "privacy": "public",
     "uploaded_at": "2026-12-05T04:00:30+00:00"
+  },
+  {
+    "number": 68,
+    "key": "aic:88372",
+    "source": "aic",
+    "id": "88372",
+    "date": "2026-12-06",
+    "title": "[68] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1747",
+    "artist": "Raphael",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "key2": null,
+    "teaser": null,
+    "video_id": "35EQ5N04OF0",
+    "privacy": "public",
+    "uploaded_at": "2026-12-05T16:00:53+00:00"
   }
 ]

@@ -1516,5 +1516,28 @@
    "1759"
   ],
   "answer": 0
+ },
+ {
+  "number": 68,
+  "slug": "68-portrait-of-the-artist-s-father-ismael-mengs",
+  "video_id": "35EQ5N04OF0",
+  "uploaded_at": "2026-12-05T16:00:53+00:00",
+  "title": "Portrait of the Artist's Father, Ismael Mengs",
+  "artist": "Raphael",
+  "artist_bio": "German, 1728–1779",
+  "artist_unknown": false,
+  "date": "1747–48",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/88372",
+  "image": "https://www.artic.edu/iiif/2/707eaea7-b325-b93d-37c1-b79b1876384b/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "88372",
+  "choices": [
+   "1622",
+   "1581",
+   "1747"
+  ],
+  "answer": 2
  }
 ]
