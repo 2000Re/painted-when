@@ -1539,5 +1539,28 @@
    "1747"
   ],
   "answer": 2
+ },
+ {
+  "number": 69,
+  "slug": "69-chrysanthemums-in-the-garden-at-petit-gennevilliers",
+  "video_id": "8d9vGHlZb3U",
+  "uploaded_at": "2026-12-06T16:01:35+00:00",
+  "title": "Chrysanthemums in the Garden at Petit-Gennevilliers",
+  "artist": "Gustave Caillebotte",
+  "artist_bio": "French, Paris 1848–1894 Gennevilliers",
+  "artist_unknown": false,
+  "date": "1893",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/671456",
+  "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP341200.jpg",
+  "source": "met",
+  "id": "671456",
+  "choices": [
+   "1893",
+   "1793",
+   "1710"
+  ],
+  "answer": 0
  }
 ]
