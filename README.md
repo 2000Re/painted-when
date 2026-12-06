@@ -467,3 +467,14 @@ WTB の国のリクエストと同じ作り。`scan_requests.py`(毎日 `.github
 
 ユーザーの依頼。結果は 12/19 の確認で、オンにした日(12/5)の前後で比べる(どれが効いたかは切り分けにくい前提)。
 Shorts のサムネイル(`youtube_upload.SHORTS_THUMBNAIL = True`)もオン。
+
+## アスキーアートで画家当て(2026-12-06〜、`ascii_quiz.py`)。浮世絵の回はやめた
+
+浮世絵の回(`ukiyoe.ENABLED = False`)は再生が中央値並みかそれ以下だったのでやめ、同じ枠(6本に1本。服装の回と重なったら次の番号)を
+アスキーアートの回にした。有名な画家のパブリックドメインの絵を文字だけで描き、「Who painted this?」を3択で当てる。
+
+- 流れ: 粗い緑の文字を1行ずつ打ち出す → 「Let's add more detail.」で細かい文字 → 色付きの細かい文字 → 3・2・1 → 本物の絵と、題名・画家・年
+- 作品は art_shorts.choose_famous(シカゴ美術館、顔のない絵を優先、直近の画家は後回し)。外れの選択肢はほかの有名な画家から2人
+- 題名・画家・年は美術館のデータだけ。文字は LiberationMono(SIL OFL、`fonts/`)
+- 投稿記録の format が `ascii`。再生リスト「ASCII Art Quiz: Guess the Painter From Text」
+- 試す: `python art_shorts.py --source auto --variant base --history upload_history.json --tts dummy --ascii --out /tmp/x`

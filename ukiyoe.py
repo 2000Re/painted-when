@@ -15,6 +15,7 @@ import re
 import art_shorts as A
 
 UKIYOE_EVERY = 6
+ENABLED = False         # 2026-12-06 にやめた(再生が中央値並みかそれ以下)。同じ枠はアスキーアートの回(ascii_quiz.py)
 
 # (美術館のデータの作者名, 日本語の名前, 選ばれやすさ)。どの絵師も没後70年以上たっている
 ARTISTS = [
@@ -36,6 +37,8 @@ MIN_YEAR, MAX_YEAR = 1680, 1910
 
 
 def is_due(number):
+    if not ENABLED:
+        return False
     import fashion as F
     if number % UKIYOE_EVERY == 0:
         return not F.is_due(number)
