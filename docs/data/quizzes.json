@@ -1562,5 +1562,28 @@
    "1710"
   ],
   "answer": 0
+ },
+ {
+  "number": 70,
+  "slug": "70-mrs-francis-russell",
+  "video_id": "oV9vbOYdQyE",
+  "uploaded_at": "2026-12-06T22:00:37+00:00",
+  "title": "Mrs. Francis Russell",
+  "artist": "George Romney",
+  "artist_bio": "English, 1734–1802",
+  "artist_unknown": false,
+  "date": "1785–87",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/4791",
+  "image": "https://www.artic.edu/iiif/2/c15f9720-702d-10ee-85f8-80008d2bc8ca/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "4791",
+  "choices": [
+   "1500s",
+   "1600s",
+   "1700s"
+  ],
+  "answer": 2
  }
 ]
