@@ -1202,6 +1202,7 @@ def main():
     ap.add_argument("--fashion", nargs="?", const="auto",
                     help="「服装から当てる」回(fashion.py)。ID を付けるとその作品(試作用)。"
                          "付けなくても、--history があれば番号が fashion.FASHION_EVERY の倍数の回は自動でこの回になる")
+    ap.add_argument("--ascii", action="store_true", help="アスキーアートで画家当ての回(ascii_quiz.py)。付けなくても ascii_quiz.is_due の回は自動")
     ap.add_argument("--ukiyoe", action="store_true",
                     help="浮世絵の回(ukiyoe.py。試作用)。付けなくても、--history があれば ukiyoe.is_due の回は自動でこの回になる")
     ap.add_argument("--pair", action="store_true", help="「どっちが先に描かれた？」の回(pair.py。試作用)")
@@ -1266,6 +1267,12 @@ def main():
             fashion_item = F.pick(history, rng)
             if not fashion_item:
                 print("「服装」の回の作品を出し終えたので、ふつうの回にします", file=sys.stderr)
+    # アスキーアートで画家当ての回(ascii_quiz.py、2026-12-06〜。浮世絵の回の枠)。作れなければ、ふつうの回にする
+    import ascii_quiz as AQ
+    if (style == "quiz" and not args.demo and not args.id and not teaser and not fashion_item
+            and (args.ascii or (args.history and AQ.is_due(len(history) + 1)))):
+        if AQ.make(args, history, out, today, rng, tts, used_keys(used_path, history)):
+            return
     import ukiyoe as U
     ukiyoe_due = (style == "quiz" and not args.demo and not args.id and not teaser and not fashion_item
                   and (args.ukiyoe or (args.history and U.is_due(len(history) + 1))))
