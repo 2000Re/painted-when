@@ -1,7 +1,7 @@
 """アスキーアート(AA)で画家当て(2026-12-06〜、浮世絵の回の代わり)。
 
 有名な画家(artists.FAMOUS)のパブリックドメインの絵を、文字だけで描いて「Who painted this?」と3択で当てる。
-粗い緑の文字を1行ずつ打ち出す → 細かい文字 → 色付きの細かい文字 → 3・2・1 → 本物の絵と答え(題名・画家・年)。
+粗い緑の文字を約1秒で打ち出す → すぐ細かい文字 → 選択肢のあと色付きの細かい文字 → 3・2・1 → 本物の絵と答え(題名・画家・年)。
 
 - 浮世絵の回と同じ枠(ASCII_EVERY 本に1本。服装の回と重なったら次の番号へ)。浮世絵の回は 12/6 にやめた
   (ukiyoe.ENABLED = False。再生が中央値並みかそれ以下だったため)
@@ -94,9 +94,10 @@ def render(art, img, choices, correct, tts, out, number):
     dur = {k: len(v) / N.SR for k, v in clips.items()}
     at = {"q": 0.3}
     at["c"] = at["q"] + dur["q"] + 0.3
-    t_s1, t_s2 = 0.3, at["c"] + dur["c"] + 0.5
-    at["more"] = t_s2
-    t_s3 = t_s2 + dur["more"] + 1.6
+    # 2026-12-06〜 粗い文字(1段階目)は約1秒で打ち出し、すぐ細かい文字(2段階目)へ。選択肢のあと「Let's add more detail.」で色付きへ
+    t_s1, t_s2 = 0.2, 1.6
+    at["more"] = at["c"] + dur["c"] + 0.5
+    t_s3 = at["more"] + dur["more"] + 0.2
     at["lock"] = t_s3 + 1.2
     reveal = at["lock"] + dur["lock"] + 2.0
     at["ans"] = reveal + 0.3
@@ -132,7 +133,7 @@ def render(art, img, choices, correct, tts, out, number):
         k = 0 if t < t_s2 else (1 if t < t_s3 else 2)
         lay, rows = stages[k]
         if k == 0:                                   # 1行ずつ打ち出す
-            shown = int(rows * min(1.0, (t - t_s1) / 2.5))
+            shown = int(rows * min(1.0, (t - t_s1) / 1.0))
             lay = lay.crop((0, 0, lay.width, max(1, int(lay.height * shown / rows)))) if shown > 0 else None
         ra = ease((t - reveal) / 0.8)
         x0 = BOX[0] + (BOX[2] - BOX[0] - stages[k][0].width) // 2
