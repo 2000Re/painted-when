@@ -1259,5 +1259,26 @@
     "video_id": "4P0CJG_yEGs",
     "privacy": "public",
     "uploaded_at": "2026-12-07T16:02:37+00:00"
+  },
+  {
+    "number": 72,
+    "key": "aic:109926",
+    "source": "aic",
+    "id": "109926",
+    "date": "2026-12-08",
+    "title": "[72] Who painted this? It's drawn only with text 🎨",
+    "answer": "Édouard Vuillard",
+    "artist": "Édouard Vuillard",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "ascii_who",
+    "ending": "ascii",
+    "format": "ascii",
+    "category": null,
+    "key2": null,
+    "teaser": null,
+    "video_id": "1sDZKr0VCpM",
+    "privacy": "public",
+    "uploaded_at": "2026-12-07T23:26:06+00:00"
   }
 ]
