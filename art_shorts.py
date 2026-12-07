@@ -338,8 +338,27 @@ NUDE_TITLE = re.compile(r"\bnud(e|es)\b|\bnaked\b|\bbath(er|ers|ing|sheba)\b|\bv
                         r"\badam and eve\b|\bmars and venus\b|\bcupid and psyche\b", re.I)
 
 
+# 閲覧注意の作品(2026-12-07〜): 処刑・切られた首・死体・血・拷問・虐殺など。アスキーアートの回 #72 にジェリコーの
+# 「Head of a Guillotined Man」(ギロチンにかけられた男の首)が出たため。美術館のタグ(blood・death など)か題名で判定する
+GORE_TAG = re.compile(r"^(blood|death|dead|corpses?|execution|executions|decapitation|beheading|torture|massacres?|"
+                      r"murder|suicide|violence|wounds?|martyrdom|severed heads?|skulls?)$", re.I)
+GORE_TITLE = re.compile(r"guillotin|execut(ed|ion)|behead|decapitat|severed|\bcorpses?\b|\bdead\b|\bdeath\b|massacre|"
+                        r"martyrdom|torture|murder|suicide|slaughter|\bjudith\b|holofernes|john the baptist|salome|"
+                        r"\bskulls?\b|crucifixion|entombment|lamentation|piet[aà]", re.I)
+
+
+def is_disturbing(art):
+    """閲覧注意とみられる作品なら True(タグか題名で判定)。"""
+    if any(GORE_TAG.search((t or "").strip()) for t in art.get("tags") or []):
+        return True
+    return bool(GORE_TITLE.search(art.get("title") or ""))
+
+
 def is_nude(art):
-    """裸体が描かれているとみられる作品なら True(タグか題名で判定)。"""
+    """出さない作品なら True。裸体が描かれているとみられる作品(タグか題名で判定)と、閲覧注意の作品(is_disturbing)。
+    名前は is_nude のままだが、呼んでいる所(作品選び・浮世絵・どっちが先？・通常動画)すべてで、閲覧注意の作品も除かれる。"""
+    if is_disturbing(art):
+        return True
     if any(NUDE_TAG.search(t or "") for t in art.get("tags") or []):
         return True
     return bool(NUDE_TITLE.search(art.get("title") or ""))
