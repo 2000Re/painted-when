@@ -1259,5 +1259,26 @@
     "video_id": "4P0CJG_yEGs",
     "privacy": "public",
     "uploaded_at": "2026-12-07T16:02:37+00:00"
+  },
+  {
+    "number": 72,
+    "key": "aic:119264",
+    "source": "aic",
+    "id": "119264",
+    "date": "2026-12-08",
+    "title": "[72] Who painted this? It's drawn only with text 🎨",
+    "answer": "Théodore Géricault",
+    "artist": "Théodore Géricault",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "ascii_who",
+    "ending": "ascii",
+    "format": "ascii",
+    "category": null,
+    "key2": null,
+    "teaser": null,
+    "video_id": "ReFc7YHMdsU",
+    "privacy": "public",
+    "uploaded_at": "2026-12-07T22:01:17+00:00"
   }
 ]
