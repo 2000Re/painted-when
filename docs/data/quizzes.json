@@ -1585,5 +1585,28 @@
    "1700s"
   ],
   "answer": 2
+ },
+ {
+  "number": 71,
+  "slug": "71-imaginary-landscape-with-the-palatine-hill-from-campo-vaccin",
+  "video_id": "4P0CJG_yEGs",
+  "uploaded_at": "2026-12-07T16:02:37+00:00",
+  "title": "Imaginary Landscape with the Palatine Hill from Campo Vaccino",
+  "artist": "François Boucher",
+  "artist_bio": "French, Paris 1703–1770 Paris",
+  "artist_unknown": false,
+  "date": "early 1730s",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/435737",
+  "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-409-001.jpg",
+  "source": "met",
+  "id": "435737",
+  "choices": [
+   "1667",
+   "1924",
+   "1730"
+  ],
+  "answer": 2
  }
 ]

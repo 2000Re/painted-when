@@ -1238,5 +1238,26 @@
     "video_id": "oV9vbOYdQyE",
     "privacy": "public",
     "uploaded_at": "2026-12-06T22:00:37+00:00"
+  },
+  {
+    "number": 71,
+    "key": "met:435737",
+    "source": "met",
+    "id": "435737",
+    "date": "2026-12-08",
+    "title": "[71] François Boucher painted this... but when? 🎨",
+    "answer": "1730",
+    "artist": "François Boucher",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "artist_but_when",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "key2": null,
+    "teaser": null,
+    "video_id": "4P0CJG_yEGs",
+    "privacy": "public",
+    "uploaded_at": "2026-12-07T16:02:37+00:00"
   }
 ]
