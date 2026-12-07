@@ -478,3 +478,11 @@ Shorts のサムネイル(`youtube_upload.SHORTS_THUMBNAIL = True`)もオン。
 - 題名・画家・年は美術館のデータだけ。文字は LiberationMono(SIL OFL、`fonts/`)
 - 投稿記録の format が `ascii`。再生リスト「ASCII Art Quiz: Guess the Painter From Text」
 - 試す: `python art_shorts.py --source auto --variant base --history upload_history.json --tts dummy --ascii --out /tmp/x`
+
+## 閲覧注意の作品を出さない(2026-12-07〜、`art_shorts.is_disturbing`)
+
+アスキーアートの回 #72 にジェリコーの「Head of a Guillotined Man」(ギロチンにかけられた男の首)が出たので、閲覧注意の作品を除く。
+美術館のタグ(blood・death・corpse・execution・torture・massacre・skull など)か、題名(guillotine・executed・beheading・severed・dead・
+death・massacre・martyrdom・Judith・John the Baptist・Salome・skull・crucifixion・entombment・lamentation・pietà など)で判定する。
+宗教画の「磔刑」「哀悼(ピエタ)」なども、死や傷を描くので念のため除く。裸体の除外(is_nude)と同じ所で効くので、Shorts のすべての形式と
+通常動画(描いた順に)で除かれる。
