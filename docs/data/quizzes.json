@@ -1608,5 +1608,28 @@
    "1730"
   ],
   "answer": 2
+ },
+ {
+  "number": 73,
+  "slug": "73-esther-before-ahasuerus",
+  "video_id": "iIoack6lbzA",
+  "uploaded_at": "2026-12-08T22:01:55+00:00",
+  "title": "Esther before Ahasuerus",
+  "artist": "Artemisia Gentileschi",
+  "artist_bio": "Italian, born Rome 1593–died Naples 1654 or later",
+  "artist_unknown": false,
+  "date": "1620s",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/436453",
+  "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-20748-001.jpg",
+  "source": "met",
+  "id": "436453",
+  "choices": [
+   "1719",
+   "1620",
+   "1525"
+  ],
+  "answer": 1
  }
 ]

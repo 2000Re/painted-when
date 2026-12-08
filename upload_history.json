@@ -1280,5 +1280,27 @@
     "video_id": "1sDZKr0VCpM",
     "privacy": "public",
     "uploaded_at": "2026-12-07T23:26:06+00:00"
+  },
+  {
+    "number": 73,
+    "key": "met:436453",
+    "source": "met",
+    "id": "436453",
+    "date": "2026-12-09",
+    "title": "[73] Art quiz: when was “Esther before Ahasuerus” painted? 🎨",
+    "answer": "1620",
+    "artist": "Artemisia Gentileschi",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "work",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "opening": "years",
+    "key2": null,
+    "teaser": null,
+    "video_id": "iIoack6lbzA",
+    "privacy": "public",
+    "uploaded_at": "2026-12-08T22:01:55+00:00"
   }
 ]
