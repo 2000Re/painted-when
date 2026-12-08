@@ -1008,12 +1008,34 @@ FASHION_TITLES = [
 
 
 def title_vals(art):
-    """題名の型に入れる値。画家は artists.py の有名な画家のときだけ。"""
-    famous = art.get("famous_artist")
+    """題名の型に入れる値。画家は artists.py の有名な画家のときだけ。
+    外れの年を画家が生きていた期間から選べなかった回(_no_artist_title)は、名前を出さない。"""
+    famous = None if art.get("_no_artist_title") else art.get("famous_artist")
     work = (art.get("title") or "").strip()
     return {"artist": famous, "last": famous.split()[-1] if famous else None,
             # 作品名に年が入っていると答えが分かるので使わない(例: "View of Toledo, 1600")
             "work": work if work and len(work) <= 40 and "<" not in work and not re.search(r"\d{3,4}", work) else None}
+
+
+LIFE_RE = re.compile(r"(1[2-9]\d\d)\s*[–-]\s*(1[2-9]\d\d|20\d\d)")
+
+
+def plan_title(art, number, history, max_year):
+    """クイズを作る前に、この回の題名が画家の名前を出すかを決める(2026-12-08〜)。
+    出すなら art["_life"] に、外れの年を選ぶ期間(15歳のころ〜亡くなった年)を付ける。生没年が分からなければ名前を出さない。"""
+    if art.get("fashion"):
+        return
+    title, _ = video_title(art, number, [h.get("title", "") for h in history],
+                           history[-1].get("title_style") if history else None)
+    famous = art.get("famous_artist")
+    if not famous or (famous not in title and famous.split()[-1] not in title):
+        return
+    m = LIFE_RE.search(art.get("artist_bio") or "")
+    if not m:
+        art["_no_artist_title"] = True
+        return
+    born, died = int(m.group(1)), int(m.group(2))
+    art["_life"] = (born + 15, min(died, max_year))
 
 
 def video_title(art, number, used=(), last_style=None):
@@ -1225,7 +1247,7 @@ def main():
     ap.add_argument("--ukiyoe", action="store_true",
                     help="浮世絵の回(ukiyoe.py。試作用)。付けなくても、--history があれば ukiyoe.is_due の回は自動でこの回になる")
     ap.add_argument("--pair", action="store_true", help="「どっちが先に描かれた？」の回(pair.py。試作用)")
-    ap.add_argument("--opening", choices=["auto", "header", "plain"], default="auto",
+    ap.add_argument("--opening", choices=["auto", "header", "plain", "years"], default="auto",
                     help="冒頭の見せ方。header: 上の帯に問いと3つの年を最初から出す / plain: 今まで通り。"
                          "auto: --history があれば番号を4で割った余りが1・2の回は header")
     ap.add_argument("--date", help="日付 YYYY-MM-DD(既定は日本時間の今日)")
@@ -1405,6 +1427,8 @@ def main():
         # 冒頭の帯(quiz.Quiz の header)を4本に2本。人物画の比べ方(偶数・奇数)と重ならないよう、番号を4で割った余りで決める
         # 冒頭の帯は 2026-12-05 に比べるのをやめた(帯ありの回の3日目が平均 557、帯なしが 920)。--opening header で作ることはできる
         header = args.opening == "header"
+        art["_years_first"] = args.opening == "years" and not fashion_item and not art.get("ukiyoe")
+        plan_title(art, len(history) + 1, history, int(today[:4]))
         q = quiz.Quiz(art, img, random.Random(f"{art['source']}:{art['id']}"), max_year=int(today[:4]),
                       fashion=fashion_item, header=bool(header))
         art["quiz"] = {"question": "Which century? Check the clothes!" if fashion_item else

@@ -119,6 +119,25 @@ def make_choices(answer, rng, max_year):
     return ys, ys.index(answer)
 
 
+def make_choices_in_life(answer, rng, lo, hi):
+    """題名に画家の名前を出す回(2026-12-08〜)の選択肢。外れの年も lo〜hi(画家が15歳のころから亡くなるまで)から選ぶ。
+    名前を知っていれば、生きていない年をすぐ消せてしまうため。答えと外れ、外れ同士は gap 年以上離す。
+    選べなければ None(そのときは題名に名前を出さない)。"""
+    if not lo <= answer <= hi:
+        return None
+    gap = max(4, (hi - lo) // 4)
+    cands = [y for y in range(lo, hi + 1) if abs(y - answer) >= gap]
+    for _ in range(300):
+        if len(cands) < 2:
+            break
+        a, b = rng.sample(cands, 2)
+        if abs(a - b) >= gap:
+            ys = [answer, a, b]
+            rng.shuffle(ys)
+            return ys, ys.index(answer)
+    return None
+
+
 # ---------------------------------------------------------------- 冒頭で拡大する場所
 
 
@@ -317,11 +336,18 @@ class Quiz:
             import fashion as F
             self.fashion_labels, self.correct = F.choices(self.answer, rng)
             self.choices = [int(x[:-1]) for x in self.fashion_labels]
-        elif art.get("ukiyoe"):
-            import ukiyoe as U
-            self.choices, self.correct = U.choices(self.answer, rng)
         else:
-            self.choices, self.correct = make_choices(self.answer, rng, max_year)
+            # 題名に画家の名前を出す回は、外れの年も画家が生きていた期間から(art_shorts.plan_title が _life を付ける)
+            life = art.get("_life") and make_choices_in_life(self.answer, rng, *art["_life"])
+            if art.get("_life") and not life:
+                art["_no_artist_title"] = True        # 期間の中で選べなければ、題名に名前を出さない
+            if life:
+                self.choices, self.correct = life
+            elif art.get("ukiyoe"):
+                import ukiyoe as U
+                self.choices, self.correct = U.choices(self.answer, rng)
+            else:
+                self.choices, self.correct = make_choices(self.answer, rng, max_year)
 
         self.bg = A.make_background(img, (W, H)).convert("RGBA")
         # 上部を暗くして問いを読みやすくする(拡大中は作品の上に重なる)

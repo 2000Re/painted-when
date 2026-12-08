@@ -112,6 +112,17 @@ def script(art, labels, correct, hook=False):
     else:
         by = f"by {artist}"
     ys = [spoken_year(lb) for lb in labels]
+    if art.get("_years_first"):
+        # 冒頭の案(2026-12-08 のサンプル): 最初の一声で3つの年を言い、そのあと問う
+        # (「When was this painted?」のような毎回同じ問いより、具体的な数字のほうが最初の1秒で止まってもらいやすい、という仮説)。
+        # 画家の名前は言わない: 外れの年は正解から45年以上離すので、名前を言うと生きていない年がすぐ消せてしまう
+        return {
+            "c0": f"{ys[0]}?", "c1": f"{ys[1]}?", "c2": f"Or {ys[2]}?",
+            "q": vary(number, "q"),
+            "lock": vary(number, "lock"),
+            "ans": f"It's {ys[correct]}!",
+            "outro": (art.get("teaser") or {}).get("outro") or vary(number, "outro"),
+        }
     return {
         "q": "Quick, guess the year!" if hook else vary(number, "q_print" if art.get("ukiyoe") else "q"),
         "c0": f"Was it {ys[0]}?",
@@ -260,13 +271,21 @@ def build(art, q, tts, hook=False):
     at = {}
 
     # 間は短めに(2026-11-21 に詰めた。平均視聴割合が Wait, That Big? の 90% 台に対して 50〜70% 台だったため)
-    at["q"] = 0.08 if hook else 0.15
-    q_end = at["q"] + dur["q"]
-    pull = (0.4, max(2.4, q_end + 0.6))
-    at["c0"] = max(pull[1] - 0.3, q_end + 0.25)
-    at["c1"] = at["c0"] + dur["c0"] + 0.2
-    at["c2"] = at["c1"] + dur["c1"] + 0.2
-    at["lock"] = at["c2"] + dur["c2"] + 0.2
+    if art.get("_years_first"):      # 年から始める版: 3つの年 → 問い
+        at["c0"] = 0.08
+        at["c1"] = at["c0"] + dur["c0"] + 0.12
+        at["c2"] = at["c1"] + dur["c1"] + 0.12
+        at["q"] = at["c2"] + dur["c2"] + 0.2
+        pull = (0.4, max(2.4, at["q"] + dur["q"] * 0.5))
+        at["lock"] = at["q"] + dur["q"] + 0.2
+    else:
+        at["q"] = 0.08 if hook else 0.15
+        q_end = at["q"] + dur["q"]
+        pull = (0.4, max(2.4, q_end + 0.6))
+        at["c0"] = max(pull[1] - 0.3, q_end + 0.25)
+        at["c1"] = at["c0"] + dur["c0"] + 0.2
+        at["c2"] = at["c1"] + dur["c1"] + 0.2
+        at["lock"] = at["c2"] + dur["c2"] + 0.2
     timer = (at["lock"], at["lock"] + dur["lock"] + 1.5)
     reveal = timer[1] + 0.1
     at["ans"] = reveal + 0.15
