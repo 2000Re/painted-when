@@ -186,6 +186,7 @@ def main():
         "ending": meta.get("ending"),
         "format": meta.get("format"),
         "category": meta.get("category"),  # header(冒頭の帯あり)か plain か(2026-12-03〜。それまで記録に入っていなかった)
+        "opening": meta.get("opening"),    # years(3つの年から始める)か plain か(2026-12-08〜)
         "key2": meta.get("key2"),          # 「どっちが先に描かれた？」の回(pair.py)の2枚目
         "teaser": meta.get("teaser"),
         "video_id": video_id,

@@ -1017,6 +1017,15 @@ def title_vals(art):
             "work": work if work and len(work) <= 40 and "<" not in work and not re.search(r"\d{3,4}", work) else None}
 
 
+# 冒頭の比べ方(2026-12-08〜): 番号を4で割った余りが1・2の回は、3つの年から言い始める(narration.script)。
+# 題名の型(偶数番は元の型)と半分ずつ重なる。投稿記録の opening が years / plain
+YEARS_FIRST_TEST = True
+
+
+def years_first_due(number):
+    return YEARS_FIRST_TEST and number % 4 in (1, 2)
+
+
 LIFE_RE = re.compile(r"(1[2-9]\d\d)\s*[–-]\s*(1[2-9]\d\d|20\d\d)")
 
 
@@ -1248,8 +1257,8 @@ def main():
                     help="浮世絵の回(ukiyoe.py。試作用)。付けなくても、--history があれば ukiyoe.is_due の回は自動でこの回になる")
     ap.add_argument("--pair", action="store_true", help="「どっちが先に描かれた？」の回(pair.py。試作用)")
     ap.add_argument("--opening", choices=["auto", "header", "plain", "years"], default="auto",
-                    help="冒頭の見せ方。header: 上の帯に問いと3つの年を最初から出す / plain: 今まで通り。"
-                         "auto: --history があれば番号を4で割った余りが1・2の回は header")
+                    help="冒頭の見せ方。header: 上の帯に問いと3つの年を最初から出す / years: 3つの年から言い始める / "
+                         "plain: 今まで通り。auto: --history があれば YEARS_FIRST_TEST の回は years")
     ap.add_argument("--date", help="日付 YYYY-MM-DD(既定は日本時間の今日)")
     ap.add_argument("--out", default=str(HERE / "out"))
     ap.add_argument("--demo", action="store_true", help="仮画像で作る(通信なし)")
@@ -1427,7 +1436,8 @@ def main():
         # 冒頭の帯(quiz.Quiz の header)を4本に2本。人物画の比べ方(偶数・奇数)と重ならないよう、番号を4で割った余りで決める
         # 冒頭の帯は 2026-12-05 に比べるのをやめた(帯ありの回の3日目が平均 557、帯なしが 920)。--opening header で作ることはできる
         header = args.opening == "header"
-        art["_years_first"] = args.opening == "years" and not fashion_item and not art.get("ukiyoe")
+        years = args.opening == "years" or bool(args.opening == "auto" and args.history and years_first_due(len(history) + 1))
+        art["_years_first"] = years and not fashion_item and not art.get("ukiyoe") and not args.hook
         plan_title(art, len(history) + 1, history, int(today[:4]))
         q = quiz.Quiz(art, img, random.Random(f"{art['source']}:{art['id']}"), max_year=int(today[:4]),
                       fashion=fashion_item, header=bool(header))
@@ -1481,6 +1491,8 @@ def main():
                      # 冒頭の帯の版(header)か今まで通り(plain)か。stats.md の category で比べる(2026-11-28〜)
                      "category": "header" if header else "plain",
                      "format": "fashion" if fashion_item else ("ukiyoe" if art.get("ukiyoe") else "year"),
+                     # 冒頭を3つの年から始めたか(years)、今まで通りか(plain)。2026-12-08〜 交互に出して比べる
+                     "opening": "years" if art.get("_years_first") else "plain",
                      "teaser": teaser[0] if teaser else None,   # 予告編の回なら通常動画の番号   # 「服装から当てる」回(fashion.py)と比べる    # 冒頭の場面へ戻る終わり方+作品名を読み上げない短い版(2026-11-21〜)
                      "site": site_fields(art),
                      "id": art["id"], "date": today, "video": f"{stem}.mp4", "thumbnail": f"{stem}_thumb.png"})
