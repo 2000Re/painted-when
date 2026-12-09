@@ -43,7 +43,21 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install ffmpeg (time limit and retries)
+        # 2026-12-09〜 apt-get が20分止まったまま時間切れになり、PW の 0:59 の回がとばされた。
+        # 1回3分まで、3回まで試す(パッケージの取得が止まったときに、待ち続けないように)
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && \
+               sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg; then
+              ffmpeg -version | head -1
+              exit 0
+            fi
+            echo "ffmpeg を入れられませんでした($i 回目)。30秒待ってやり直します"
+            sleep 30
+          done
+          exit 1
       - run: pip install -r requirements.txt
       - name: Generate video
         env:
@@ -108,7 +122,7 @@ jobs:
 
   notify-failure:
     needs: [generate, upload]
-    if: ${{ failure() }}
+    if: ${{ failure() || cancelled() }}  # 時間切れで中止されたときも知らせる(2026-12-09〜)
     runs-on: ubuntu-24.04
     steps:
       - name: Open or update an issue
