@@ -1302,5 +1302,27 @@
     "video_id": "iIoack6lbzA",
     "privacy": "public",
     "uploaded_at": "2026-12-08T22:01:55+00:00"
+  },
+  {
+    "number": 74,
+    "key": "aic:28860",
+    "source": "aic",
+    "id": "28860",
+    "date": "2026-12-10",
+    "title": "[74] Which painting is older? Guess before the reveal 🎨",
+    "answer": "Bottom",
+    "artist": "Thomas Eakins",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "pair_older",
+    "ending": "pair",
+    "format": "pair",
+    "category": null,
+    "opening": null,
+    "key2": "aic:90048",
+    "teaser": null,
+    "video_id": "wq08ZOugEgY",
+    "privacy": "public",
+    "uploaded_at": "2026-12-09T16:00:59+00:00"
   }
 ]
