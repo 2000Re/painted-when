@@ -1324,5 +1324,27 @@
     "video_id": "wq08ZOugEgY",
     "privacy": "public",
     "uploaded_at": "2026-12-09T16:00:59+00:00"
+  },
+  {
+    "number": 75,
+    "key": "aic:80539",
+    "source": "aic",
+    "id": "80539",
+    "date": "2026-12-10",
+    "title": "[75] Can you date this painting from the clothes alone? 👗",
+    "answer": "1600s",
+    "artist": "Paulus Moreelse",
+    "variant": "base",
+    "has_face": null,
+    "title_style": "fashion_clothes",
+    "ending": "loop_short",
+    "format": "fashion",
+    "category": "plain",
+    "opening": "plain",
+    "key2": null,
+    "teaser": null,
+    "video_id": "xRX45CDKkR4",
+    "privacy": "public",
+    "uploaded_at": "2026-12-09T22:01:14+00:00"
   }
 ]

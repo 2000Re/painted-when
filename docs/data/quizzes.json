@@ -1631,5 +1631,28 @@
    "1525"
   ],
   "answer": 1
+ },
+ {
+  "number": 75,
+  "slug": "75-portrait-of-a-young-lady",
+  "video_id": "xRX45CDKkR4",
+  "uploaded_at": "2026-12-09T22:01:14+00:00",
+  "title": "Portrait of a Young Lady",
+  "artist": "Paulus Moreelse",
+  "artist_bio": "Dutch, 1571–1638",
+  "artist_unknown": false,
+  "date": "c. 1620",
+  "medium": "Oil on panel",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/80539",
+  "image": "https://www.artic.edu/iiif/2/a3ec9571-7c26-2d6a-3c60-28872828ddcf/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "80539",
+  "choices": [
+   "1400s",
+   "1500s",
+   "1600s"
+  ],
+  "answer": 2
  }
 ]
