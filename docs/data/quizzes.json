@@ -1654,5 +1654,28 @@
    "1600s"
   ],
   "answer": 2
+ },
+ {
+  "number": 76,
+  "slug": "76-georgiana-augusta-frederica-elliott-17821813-later-lady-char",
+  "video_id": "JKJ2xEqOIW8",
+  "uploaded_at": "2026-12-10T16:01:31+00:00",
+  "title": "Georgiana Augusta Frederica Elliott (1782–1813), Later Lady Charles Bentinck",
+  "artist": "Joshua Reynolds",
+  "artist_bio": "British, Plympton 1723–1792 London",
+  "artist_unknown": false,
+  "date": "1784",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/437448",
+  "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169382.jpg",
+  "source": "met",
+  "id": "437448",
+  "choices": [
+   "1610",
+   "1784",
+   "1953"
+  ],
+  "answer": 1
  }
 ]

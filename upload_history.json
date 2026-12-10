@@ -1346,5 +1346,27 @@
     "video_id": "xRX45CDKkR4",
     "privacy": "public",
     "uploaded_at": "2026-12-09T22:01:14+00:00"
+  },
+  {
+    "number": 76,
+    "key": "met:437448",
+    "source": "met",
+    "id": "437448",
+    "date": "2026-12-11",
+    "title": "[76] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1784",
+    "artist": "Joshua Reynolds",
+    "variant": "portrait",
+    "has_face": true,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "opening": "plain",
+    "key2": null,
+    "teaser": null,
+    "video_id": "JKJ2xEqOIW8",
+    "privacy": "public",
+    "uploaded_at": "2026-12-10T16:01:31+00:00"
   }
 ]
