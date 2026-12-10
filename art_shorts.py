@@ -969,11 +969,19 @@ def site_fields(art):
     }
 
 
-# 題名の型(答えの年は書かない)。偶数番の回は元の型(classic)、奇数番の回はほかの型を順に回す
+# 題名の型(答えの年は書かない)。元の型(classic)と、ほかの型を順に回す回は classic_title_due で分ける(2026-12-10〜 4本に3本が元の型。
+# それまでは偶数番の回が元の型、奇数番の回がほかの型)
 # (2026-11-17〜。元の型の最新の平均 656 に対し、新しい型はどれも 0〜427 だったので、元の型の割合を半分に増やした)。
 # 奇数番の回では、埋められない型・過去と同じ題名・前の回と同じ型は飛ばす。
 # {artist}: artists.py の有名な画家の名前、{last}: その姓、{work}: 作品名(短いときだけ)
-CLASSIC_EVERY = 2       # この本数に1本は元の型(classic)
+# 2026-12-10〜 4本に3本を元の型にする(ユーザーの判断)。11/30〜12/6 の3日目の中央値が、元の型 900 に対して
+# 画家名などを入れたほかの型は 400〜460 だったため。ほかの型は番号を8で割った余りが1と3の回だけ
+# (冒頭の比べ方 YEARS_FIRST_TEST の years の回と plain の回に1本ずつ。どちらかに偏らないように)
+OTHER_TITLE_SLOTS = (1, 3)
+
+
+def classic_title_due(number):
+    return number % 8 not in OTHER_TITLE_SLOTS
 
 TITLES = [
     ("", "classic", "When was this painted? 🎨 Daily Art Quiz"),
@@ -1060,12 +1068,12 @@ def video_title(art, number, used=(), last_style=None):
         if need and not vals.get(need):
             need, style, tpl = UKIYOE_TITLES[0]
         return tpl.format(**{k: v for k, v in vals.items() if v}), style
-    if number % CLASSIC_EVERY == 0:
+    if classic_title_due(number):
         return TITLES[0][2], TITLES[0][1]       # 元の型は毎回同じ題名でよい(番号で区別される)
     used = {re.sub(r"^\[\d+\]\s*", "", t) for t in used}
     others = TITLES[1:]
     for k in range(len(others)):
-        need, style, tpl = others[(number // CLASSIC_EVERY + k) % len(others)]
+        need, style, tpl = others[(number // 8 * 2 + (number % 8 == OTHER_TITLE_SLOTS[1]) + k) % len(others)]
         if any(not vals.get(w) for w in need.split()):
             continue
         t = tpl.format(**{k2: v for k2, v in vals.items() if v})
