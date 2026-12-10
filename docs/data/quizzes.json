@@ -1677,5 +1677,28 @@
    "1953"
   ],
   "answer": 1
+ },
+ {
+  "number": 77,
+  "slug": "77-landscape-along-the-seine-with-the-institut-de-france-and-th",
+  "video_id": "Wy-_QXOx0ro",
+  "uploaded_at": "2026-12-10T22:01:00+00:00",
+  "title": "Landscape along the Seine with the Institut de France and the Pont des Arts",
+  "artist": "Alfred Sisley",
+  "artist_bio": "British, active in France, 1839–1899",
+  "artist_unknown": false,
+  "date": "c. 1875",
+  "medium": "Oil on canvas",
+  "museum": "Art Institute of Chicago",
+  "museum_url": "https://www.artic.edu/artworks/58984",
+  "image": "https://www.artic.edu/iiif/2/2bcffdac-951e-569f-8f05-f4c8e4228302/full/843,/0/default.jpg",
+  "source": "aic",
+  "id": "58984",
+  "choices": [
+   "1870",
+   "1976",
+   "1934"
+  ],
+  "answer": 0
  }
 ]

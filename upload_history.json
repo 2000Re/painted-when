@@ -1368,5 +1368,27 @@
     "video_id": "JKJ2xEqOIW8",
     "privacy": "public",
     "uploaded_at": "2026-12-10T16:01:31+00:00"
+  },
+  {
+    "number": 77,
+    "key": "aic:58984",
+    "source": "aic",
+    "id": "58984",
+    "date": "2026-12-11",
+    "title": "[77] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1870",
+    "artist": "Alfred Sisley",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "opening": "years",
+    "key2": null,
+    "teaser": null,
+    "video_id": "Wy-_QXOx0ro",
+    "privacy": "public",
+    "uploaded_at": "2026-12-10T22:01:00+00:00"
   }
 ]
