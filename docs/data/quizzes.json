@@ -1700,5 +1700,28 @@
    "1934"
   ],
   "answer": 0
+ },
+ {
+  "number": 79,
+  "slug": "79-view-from-mount-holyoke-northampton-massachusetts-after-a-th",
+  "video_id": "7NmsadNQx8Q",
+  "uploaded_at": "2026-12-11T22:00:50+00:00",
+  "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow",
+  "artist": "Thomas Cole",
+  "artist_bio": "American, Lancashire 1801–1848 Catskill, New York",
+  "artist_unknown": false,
+  "date": "1836",
+  "medium": "Oil on canvas",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/10497",
+  "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP-12550-001.jpg",
+  "source": "met",
+  "id": "10497",
+  "choices": [
+   "2001",
+   "1716",
+   "1836"
+  ],
+  "answer": 2
  }
 ]

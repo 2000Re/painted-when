@@ -1412,5 +1412,27 @@
     "video_id": "Wb0MR8mPUPg",
     "privacy": "public",
     "uploaded_at": "2026-12-11T16:00:51+00:00"
+  },
+  {
+    "number": 79,
+    "key": "met:10497",
+    "source": "met",
+    "id": "10497",
+    "date": "2026-12-12",
+    "title": "[79] When was this painted? 🎨 Daily Art Quiz",
+    "answer": "1836",
+    "artist": "Thomas Cole",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "classic",
+    "ending": "loop_short",
+    "format": "year",
+    "category": "plain",
+    "opening": "plain",
+    "key2": null,
+    "teaser": null,
+    "video_id": "7NmsadNQx8Q",
+    "privacy": "public",
+    "uploaded_at": "2026-12-11T22:00:50+00:00"
   }
 ]
