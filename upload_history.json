@@ -1390,5 +1390,27 @@
     "video_id": "Wy-_QXOx0ro",
     "privacy": "public",
     "uploaded_at": "2026-12-10T22:01:00+00:00"
+  },
+  {
+    "number": 78,
+    "key": "aic:64818",
+    "source": "aic",
+    "id": "64818",
+    "date": "2026-12-12",
+    "title": "[78] ASCII art quiz: can you name the painter? 🖥️",
+    "answer": "Claude Monet",
+    "artist": "Claude Monet",
+    "variant": "base",
+    "has_face": false,
+    "title_style": "ascii_quiz",
+    "ending": "ascii",
+    "format": "ascii",
+    "category": null,
+    "opening": null,
+    "key2": null,
+    "teaser": null,
+    "video_id": "Wb0MR8mPUPg",
+    "privacy": "public",
+    "uploaded_at": "2026-12-11T16:00:51+00:00"
   }
 ]
